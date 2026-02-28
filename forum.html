@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Forum — GateCrusher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .forum-page {
+            padding-top: 100px;
+            min-height: 100vh;
+            background: var(--bg-deep);
+        }
+
+        .forum-header {
+            margin-bottom: 40px;
+        }
+
+        .forum-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .forum-title span {
+            color: var(--neon-green);
+        }
+
+        .forum-subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+
+        .forum-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .forum-tab {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+        }
+
+        .forum-tab.active {
+            background: var(--neon-green);
+            color: var(--bg-deep);
+            border-color: var(--neon-green);
+        }
+
+        .forum-main-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .forum-composer {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+
+        .composer-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .composer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .composer-subject-select {
+            flex: 1;
+        }
+
+        .forum-select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .forum-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 15px;
+            resize: vertical;
+            margin-bottom: 16px;
+        }
+
+        .composer-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .forum-sort {
+            margin-bottom: 24px;
+        }
+
+        .sort-label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-upload {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .btn-post {
+            padding: 8px 24px;
+            background: var(--neon-green);
+            border: none;
+            color: var(--bg-deep);
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .empty-feeds {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            border: 1px dashed var(--glass-border);
+            border-radius: var(--radius-lg);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <rect x="2" y="2" width="28" height="28" rx="8" stroke="url(#logoGrad)" stroke-width="2.5" />
+                        <path d="M10 22V10h6a4 4 0 010 8h-6" stroke="url(#logoGrad)" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M16 18l6 4" stroke="#9DFF00" stroke-width="2.5" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#9DFF00" />
+                                <stop offset="1" stop-color="#00E5FF" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Gate<span class="logo-accent">Crusher</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="dashboard.html#past-papers" class="nav-link">Past Papers</a>
+                <a href="dashboard.html#test-series" class="nav-link">Test Series</a>
+                <a href="forum.html" class="nav-link active">Forum</a>
+            </div>
+            <div class="nav-actions">
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar" id="navInitials">U</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="forum-page">
+        <div class="container">
+            <header class="forum-header">
+                <h1 class="forum-title">Student <span>Forum.</span></h1>
+                <p class="forum-subtitle">
+                    At GateCrusher, we believe that learning becomes more effective when it's collaborative. That's why
+                    we've built a dedicated discussion platform for aspirants, where you can post your technical and
+                    general queries and get quick responses from your peers and subject experts.
+                </p>
+                <p class="forum-subtitle">
+                    Our community-driven space ensures that every question finds an answer and every learner gets the
+                    support they need. It's not just about doubt-solving — it's about building a network of like-minded
+                    aspirants helping each other succeed.
+                </p>
+            </header>
+
+            <div class="forum-tabs">
+                <div class="forum-tab active" data-tab="feeds">Feeds</div>
+                <div class="forum-tab" data-tab="my-questions">Your Questions</div>
+            </div>
+
+            <div class="forum-main-layout">
+                <div class="forum-sort">
+                    <label class="sort-label">Sort by subject</label>
+                    <select class="forum-select" id="sortBySubject">
+                        <option value="all">All Subjects</option>
+                        <option value="general-aptitude">General Aptitude</option>
+                        <option value="engineering-mathematics">Engineering Mathematics</option>
+                        <option value="reservoir-engineering">Reservoir Engineering</option>
+                        <option value="petroleum-exploration">Petroleum Exploration</option>
+                        <option value="drilling-technology">Drilling Technology</option>
+                        <option value="production-operations">Production Operations</option>
+                        <option value="offshore-drilling-production">Offshore Drilling and Production</option>
+                        <option value="well-and-gas-well-testing">Well and Gas Well Testing</option>
+                        <option value="formation-evaluation">Formation Evaluation</option>
+                        <option value="enhanced-oil-recovery">Enhanced Oil Recovery</option>
+                        <option value="hse">HSE</option>
+                        <option value="latest-trends">Latest trends in Petroleum Engineering</option>
+                    </select>
+                </div>
+
+                <div class="forum-composer">
+                    <div class="composer-header">
+                        <div class="composer-avatar" id="composerInitials">?</div>
+                        <div class="composer-subject-select">
+                            <select class="forum-select" id="postSubject">
+                                <option value="" disabled selected>Select Subject</option>
+                                <option value="general-aptitude">General Aptitude</option>
+                                <option value="engineering-mathematics">Engineering Mathematics</option>
+                                <option value="reservoir-engineering">Reservoir Engineering</option>
+                                <option value="petroleum-exploration">Petroleum Exploration</option>
+                                <option value="drilling-technology">Drilling Technology</option>
+                                <option value="production-operations">Production Operations</option>
+                                <option value="offshore-drilling-production">Offshore Drilling and Production</option>
+                                <option value="well-and-gas-well-testing">Well and Gas Well Testing</option>
+                                <option value="formation-evaluation">Formation Evaluation</option>
+                                <option value="enhanced-oil-recovery">Enhanced Oil Recovery</option>
+                                <option value="hse">HSE</option>
+                                <option value="latest-trends">Latest trends in Petroleum Engineering</option>
+                            </select>
+                        </div>
+                    </div>
+                    <textarea class="forum-textarea" placeholder="What's your question?"></textarea>
+                    <div class="composer-actions">
+                        <button class="btn-upload">Upload File</button>
+                        <button class="btn-post">Post</button>
+                    </div>
+                </div>
+
+                <div class="forum-feeds" id="forumFeeds">
+                    <div class="empty-feeds">
+                        <p>No questions yet in this category. Be the first to start a discussion!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        let currentUser = null;
+        let postsUnsubscribe = null;
+
+        onAuthStateChange((user, isLoggedIn) => {
+            if (isLoggedIn) {
+                currentUser = user;
+                const initials = user.initials || 'U';
+                document.getElementById('navInitials').textContent = initials;
+                document.getElementById('composerInitials').textContent = initials;
+
+                // Load initial feeds
+                listenToPosts('all');
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        // --- Firestore Logic ---
+
+        function listenToPosts(subjectFilter) {
+            // Unsubscribe from previous listener if exists
+            if (postsUnsubscribe) postsUnsubscribe();
+
+            const forumFeeds = document.getElementById('forumFeeds');
+            forumFeeds.innerHTML = '<div class="empty-feeds">Loading discussions...</div>';
+
+            let query = db.collection('forum_posts').orderBy('timestamp', 'desc');
+
+            if (subjectFilter !== 'all') {
+                query = query.where('subject', '==', subjectFilter);
+            }
+
+            postsUnsubscribe = query.onSnapshot((snapshot) => {
+                forumFeeds.innerHTML = '';
+
+                if (snapshot.empty) {
+                    forumFeeds.innerHTML = `
+                        <div class="empty-feeds">
+                            <p>No questions yet in this category. Be the first to start a discussion!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                snapshot.forEach((doc) => {
+                    const post = doc.data();
+                    const postDate = post.timestamp ? new Date(post.timestamp.seconds * 1000).toLocaleString() : 'Just now';
+
+                    const postEl = document.createElement('div');
+                    postEl.className = 'forum-composer'; // Reusing style for post cards
+                    postEl.style.marginBottom = '20px';
+                    postEl.innerHTML = `
+                        <div class="composer-header">
+                            <div class="composer-avatar">${post.authorInitials || 'U'}</div>
+                            <div>
+                                <div style="font-weight:700; color:var(--text-primary)">${post.authorName}</div>
+                                <div style="font-size:12px; color:var(--text-muted)">${post.subjectName} • ${postDate}</div>
+                            </div>
+                        </div>
+                        <div style="color:var(--text-secondary); line-height:1.6; font-size:15px; white-space: pre-wrap;">${post.content}</div>
+                    `;
+                    forumFeeds.appendChild(postEl);
+                });
+            }, (error) => {
+                console.error("Firestore error:", error);
+                forumFeeds.innerHTML = '<div class="empty-feeds">Failed to load posts. Check Firebase permissions.</div>';
+            });
+        }
+
+        async function createPost() {
+            const subjectSelect = document.getElementById('postSubject');
+            const contentArea = document.querySelector('.forum-textarea');
+            const btn = document.querySelector('.btn-post');
+
+            const subject = subjectSelect.value;
+            const content = contentArea.value.trim();
+
+            if (!subject) {
+                alert('Please select a subject');
+                return;
+            }
+            if (!content) {
+                return;
+            }
+
+            try {
+                btn.disabled = true;
+                btn.textContent = 'Posting...';
+
+                const subjectName = subjectSelect.options[subjectSelect.selectedIndex].text;
+
+                await db.collection('forum_posts').add({
+                    subject: subject,
+                    subjectName: subjectName,
+                    content: content,
+                    authorId: currentUser.uid,
+                    authorName: currentUser.displayName,
+                    authorInitials: currentUser.initials,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                // Clear input
+                contentArea.value = '';
+                console.log('✅ Post created!');
+            } catch (error) {
+                console.error('❌ Post error:', error);
+                alert('Failed to post. Ensure Firestore is enabled in your Firebase console.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Post';
+            }
+        }
+
+        // --- Event Listeners ---
+
+        document.querySelector('.btn-post').addEventListener('click', createPost);
+
+        document.getElementById('sortBySubject').addEventListener('change', (e) => {
+            listenToPosts(e.target.value);
+        });
+
+        const tabs = document.querySelectorAll('.forum-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                if (tab.dataset.tab === 'my-questions') {
+                    // Quick filter for my questions
+                    // (Implementation detail: could also use a dedicated listener/query)
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

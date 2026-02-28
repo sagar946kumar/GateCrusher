@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GATE Test Portal — GateCrusher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --test-bg: #ffffff;
+            --test-sidebar-bg: #f8fafc;
+            --test-border: #e2e8f0;
+            --gate-green: #065f46;
+            --gate-green-light: #27ae60;
+            --gate-gray-dark: #64748b;
+            --gate-purple: #8e44ad;
+            --gate-yellow: #f1c40f;
+            --gate-gray-light: #f1f5f9;
+        }
+
+        body.test-body {
+            background-color: var(--test-bg);
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            color: #333;
+        }
+
+        .test-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            height: 100vh;
+        }
+
+        .test-main {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--test-border);
+            overflow: hidden;
+        }
+
+        .test-header {
+            padding: 15px 30px;
+            border-bottom: 1px solid var(--test-border);
+        }
+
+        .section-tabs {
+            display: flex;
+            gap: 10px;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 8px;
+            width: fit-content;
+        }
+
+        .section-tab {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            color: #64748b;
+            background: transparent;
+        }
+
+        .section-tab.active {
+            background: var(--gate-green);
+            color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-container {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .question-number {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .question-tools {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .marks-badge {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .marks-pos {
+            color: var(--gate-green-light);
+            margin-right: 5px;
+        }
+
+        .marks-neg {
+            color: var(--gate-red);
+        }
+
+        .bookmark-btn {
+            background: none;
+            border: 1px solid var(--test-border);
+            padding: 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--gate-green);
+        }
+
+        .question-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 500;
+            white-space: pre-wrap;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1px solid var(--test-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            background: #f8fafc;
+            border-color: var(--gate-green);
+        }
+
+        .option-item.selected {
+            background: #ecfdf5;
+            border-color: var(--gate-green);
+        }
+
+        .option-radio {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--test-border);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .option-item.selected .option-radio {
+            border-color: var(--gate-green);
+        }
+
+        .option-item.selected .option-radio::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: var(--gate-green);
+            border-radius: 50%;
+        }
+
+        .test-footer {
+            padding: 20px 30px;
+            border-top: 1px solid var(--test-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn-gate {
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-gate-outline {
+            background: white;
+            border: 1px solid var(--gate-green);
+            color: var(--gate-green);
+        }
+
+        .btn-gate-solid {
+            background: var(--gate-green);
+            border: none;
+            color: white;
+        }
+
+        /* --- Right Sidebar --- */
+        .test-sidebar {
+            background: var(--test-sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+        }
+
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .timer-value {
+            color: var(--gate-green-light);
+            font-family: monospace;
+            font-size: 18px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stat-dot {
+            width: 24px;
+            height: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 11px;
+        }
+
+        .stat-answered {
+            background: var(--gate-green-light);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .stat-marked {
+            background: var(--gate-yellow);
+            border-radius: 50%;
+            color: black;
+        }
+
+        .stat-not-visited {
+            background: white;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            border-radius: 2px;
+        }
+
+        .stat-not-answered {
+            background: var(--gate-gray-dark);
+            border-radius: 0 0 8px 8px;
+        }
+
+        .stat-marked-answered {
+            background: var(--gate-purple);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .stat-marked-answered::after {
+            content: "✓";
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            background: #27ae60;
+            color: white;
+            font-size: 8px;
+            width: 12px;
+            height: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid white;
+        }
+
+        .palette-title {
+            background: #dfe6ed;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #334155;
+            border-radius: 4px;
+        }
+
+        .question-palette {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            flex: 1;
+            overflow-y: auto;
+            align-content: start;
+        }
+
+        .palette-number {
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--test-border);
+            background: white;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .palette-number.active {
+            border-color: #333;
+            background: #e2e8f0;
+        }
+
+        .p-not-visited {
+            background: white;
+            color: #333;
+            border: 1px solid #e2e8f0;
+        }
+
+        .p-not-answered {
+            background: var(--gate-gray-dark);
+            color: white;
+            border: none;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            border-top-left-radius: 0px;
+            border-top-right-radius: 0px;
+        }
+
+        .p-answered {
+            background: var(--gate-green-light);
+            color: white;
+            border: none;
+            border-bottom-left-radius: 0px;
+            border-bottom-right-radius: 0px;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        .p-marked {
+            background: var(--gate-yellow);
+            border-radius: 50%;
+            border: none;
+            color: black;
+        }
+
+        .p-marked-answered {
+            background: var(--gate-purple);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            position: relative;
+        }
+
+        .p-marked-answered::after {
+            content: "✓";
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            background: #27ae60;
+            color: white;
+            font-size: 8px;
+            width: 12px;
+            height: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid white;
+        }
+
+        .sidebar-footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--test-border);
+        }
+
+        .sidebar-actions-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .tool-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            text-decoration: none;
+            background: transparent;
+            border: 1.5px solid #334155;
+            padding: 8px 10px;
+            border-radius: 4px;
+            width: 48%;
+            cursor: pointer;
+        }
+
+        .tool-link:hover {
+            background-color: #f1f5f9;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #066940;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #055030;
+        }
+
+        /* --- Modals --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 900px;
+            max-height: 85vh;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 12px 25px;
+            background: var(--gate-green);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 25px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* Content list in Question Paper Modal */
+        .qp-item {
+            border-bottom: 2px solid #f1f5f9;
+            padding: 25px 0;
+        }
+
+        .qp-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .qp-marks {
+            color: #1e293b;
+            font-weight: 800;
+        }
+
+        .qp-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #334155;
+            white-space: pre-wrap;
+        }
+
+        .view-toggle-btns {
+            display: flex;
+            gap: 10px;
+            margin-right: 20px;
+        }
+
+        .btn-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-toggle.active {
+            background: white;
+            color: var(--gate-green);
+        }
+
+        #pdfViewer {
+            width: 100%;
+            height: 70vh;
+            border: none;
+            display: none;
+        }
+
+        /* --- Calculator --- */
+        .calc-modal {
+            width: 440px;
+            background: #ccc;
+            border: 2px solid #555;
+            padding: 5px;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .calc-display-group {
+            background: white;
+            padding: 10px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+
+        .calc-secondary {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 2px;
+            height: 16px;
+            overflow: hidden;
+        }
+
+        .calc-main {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 4px;
+        }
+
+        .nat-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #fff;
+            color: #111;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        .nat-input:focus {
+            border-color: #0b9b6e;
+        }
+
+        .calc-btn {
+            background: #eee;
+            border: 1px solid #bbb;
+            padding: 8px 0;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .calc-btn:hover {
+            background: #ddd;
+        }
+
+        .calc-btn-op {
+            background: #fee;
+            border-color: #fcc;
+        }
+
+        .calc-btn-eq {
+            background: #4caf50;
+            color: white;
+            grid-row: span 2;
+            border: none;
+        }
+
+        .calc-btn-clr {
+            background: #f44336;
+            color: white;
+            border: none;
+        }
+
+        .pdf-question-image {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fff;
+            margin: 8px 0;
+        }
+
+        .pdf-page-label {
+            font-size: 11px;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: 4px;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body class="test-body">
+
+    <div class="test-wrapper">
+        <div class="test-main">
+            <header class="test-header">
+                <div style="font-size:12px; font-weight:600; color:#64748b; margin-bottom:8px">Sections</div>
+                <div class="section-tabs">
+                    <button class="section-tab active" data-section="GA">General Aptitude</button>
+                    <button class="section-tab" data-section="T1">Tech 1M</button>
+                    <button class="section-tab" data-section="T2">Tech 2M</button>
+                </div>
+            </header>
+
+            <div class="question-container" id="questionArea">
+                <div class="question-meta">
+                    <div class="question-number">Question: <span id="qNumDisplay">1</span></div>
+                    <div class="question-tools">
+                        <button class="bookmark-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                            </svg></button>
+                        <div class="marks-badge"><span class="marks-pos" id="posMarks">+1.00</span><span
+                                class="marks-neg" id="negMarks">-0.33</span></div>
+                    </div>
+                </div>
+                <div class="question-text" id="qText">Loading question content...</div>
+                <div class="options-list" id="optionsContainer"></div>
+            </div>
+
+            <footer class="test-footer">
+                <button class="btn-gate btn-gate-outline" onclick="markForReview()">Mark for Review & Next</button>
+                <button class="btn-gate btn-gate-outline" onclick="clearResponse()">Clear Response</button>
+                <button class="btn-gate btn-gate-solid" onclick="saveAndNext()">Save & Next</button>
+            </footer>
+        </div>
+
+        <aside class="test-sidebar">
+            <div class="timer-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Time Left: <span class="timer-value" id="timer">03:00:00</span></span>
+            </div>
+            <div style="font-size:13px; font-weight:700; margin-bottom:15px" id="testLabel">Full Length | 2025</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-dot stat-answered" id="sAnswered">0</div><span>Answered</span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-dot stat-marked" id="sMarked">0</div><span>Marked</span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-dot stat-not-visited" id="sNotVisited">65</div><span>Not visited</span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-dot stat-marked-answered" id="sMarkedAnswered">0</div><span>Marked and
+                        answered</span>
+                </div>
+            </div>
+            <div class="palette-title" id="activeSectionLabel">General Aptitude</div>
+            <div class="question-palette" id="questionPalette"></div>
+            <div class="sidebar-footer">
+                <div class="sidebar-actions-row">
+                    <button class="tool-link" onclick="openQuestionPaper()"><svg width="14" height="14"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg> Question Paper</button>
+                    <button class="tool-link" onclick="openCalculator()"><svg width="14" height="14" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                            <line x1="8" y1="6" x2="16" y2="6"></line>
+                        </svg> Calculator</button>
+                </div>
+                <button class="btn-submit" onclick="submitTest()">Submit</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Question Paper Modal -->
+    <div class="modal-overlay" id="qpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div style="font-weight:700; font-size:16px">Question Paper — <span id="modalSecTitle">General
+                        Aptitude</span></div>
+                <div style="display: flex; align-items: center;">
+                    <div class="view-toggle-btns" style="display: none;">
+                        <button class="btn-toggle active" id="btnListView" onclick="toggleQPView('list')">List
+                            View</button>
+                        <button class="btn-toggle" id="btnPdfView" onclick="toggleQPView('pdf')">PDF View</button>
+                    </div>
+                    <span class="modal-close" onclick="closeModal('qpModal')">&times;</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="qpList"></div>
+                <iframe id="pdfViewer" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculator Modal -->
+    <div class="modal-overlay" id="calcModal">
+        <div class="calc-modal">
+            <div class="modal-header" style="background:#4285f4; cursor: move;">
+                <div style="font-size:14px; font-weight:700">Scientific Calculator</div>
+                <span class="modal-close" onclick="closeModal('calcModal')">&times;</span>
+            </div>
+            <div class="calc-display-group">
+                <div class="calc-secondary" id="calcHistory"></div>
+                <div class="calc-main" id="calcResult">0</div>
+            </div>
+            <div class="calc-grid">
+                <button class="calc-btn">mod</button>
+                <button class="calc-btn">sinh</button>
+                <button class="calc-btn">cosh</button>
+                <button class="calc-btn">tanh</button>
+                <button class="calc-btn">(</button>
+                <button class="calc-btn">)</button>
+                <button class="calc-btn calc-btn-clr" onclick="calcClear()">C</button>
+                <button class="calc-btn calc-btn-op" onclick="calcAction('back')">←</button>
+
+                <button class="calc-btn">π</button>
+                <button class="calc-btn">sin</button>
+                <button class="calc-btn">cos</button>
+                <button class="calc-btn">tan</button>
+                <button class="calc-btn" onclick="calcIn('7')">7</button>
+                <button class="calc-btn" onclick="calcIn('8')">8</button>
+                <button class="calc-btn" onclick="calcIn('9')">9</button>
+                <button class="calc-btn calculate-op" onclick="calcIn('/')">/</button>
+
+                <button class="calc-btn">e</button>
+                <button class="calc-btn">ln</button>
+                <button class="calc-btn">log</button>
+                <button class="calc-btn">Exp</button>
+                <button class="calc-btn" onclick="calcIn('4')">4</button>
+                <button class="calc-btn" onclick="calcIn('5')">5</button>
+                <button class="calc-btn" onclick="calcIn('6')">6</button>
+                <button class="calc-btn" onclick="calcIn('*')">*</button>
+
+                <button class="calc-btn">x²</button>
+                <button class="calc-btn">x³</button>
+                <button class="calc-btn">xʸ</button>
+                <button class="calc-btn">√x</button>
+                <button class="calc-btn" onclick="calcIn('1')">1</button>
+                <button class="calc-btn" onclick="calcIn('2')">2</button>
+                <button class="calc-btn" onclick="calcIn('3')">3</button>
+                <button class="calc-btn" onclick="calcIn('-')">-</button>
+
+                <button class="calc-btn">|x|</button>
+                <button class="calc-btn">1/x</button>
+                <button class="calc-btn">10ˣ</button>
+                <button class="calc-btn">n!</button>
+                <button class="calc-btn" onclick="calcIn('0')">0</button>
+                <button class="calc-btn" onclick="calcIn('.')">.</button>
+                <button class="calc-btn calc-btn-eq" onclick="calcSolve()">=</button>
+                <button class="calc-btn" onclick="calcIn('+')">+</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sections = {
+            'GA': { name: 'General Aptitude', end: 10, offset: 0, posMarks: '+1.00', negMarks: '-0.33' },
+            'T1': { name: 'Tech 1M', end: 25, offset: 10, posMarks: '+1.00', negMarks: '-0.33' },
+            'T2': { name: 'Tech 2M', end: 30, offset: 35, posMarks: '+2.00', negMarks: '-0.67' }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const testYear = urlParams.get('test') || '2025';
+
+        const transcribedQuestions = {
+            // --- General Aptitude (GA) ---
+            1: { text: "Fish : Shoal :: Lion : _________\n\nSelect the correct option to complete the analogy.", options: ["Pride", "Pack", "Herd", "Flock"] },
+            2: { text: "Identify the grammatically correct sentence :", options: ["Option A", "Option B", "Option C", "Option D"] },
+            3: { text: "Two cars, P and Q, start from a point X in India at 10 AM. Car P travels North with a speed of 25 km/h and car Q travels East with a speed of 30 km/h. Car P travels continuously but car Q stops for some time after travelling for one hour. If both the cars are at the same distance from X at 11:30 AM, for how long (in minutes) did car Q stop ?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            4: { text: "The ceiling function of a real number x, denoted by ceil(x), is defined as the smallest integer that is greater than or equal to x. Similarly, the floor function, denoted by floor(x), is defined as the largest integer that is smaller than or equal to x. Which one of the following statements is NOT correct for all possible values of x ?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            5: { text: "P and Q play chess frequently against each other. Of these matches, P has won 80% of the matches, drawn 15% of the matches and lost 5% of the matches. If they play 3 more matches, what is the probability of P winning exactly 2 of these 3 matches ?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            6: { text: "Identify the option that has the most appropriate sequence such that a coherent paragraph is formed :\n\nP. At once, without thinking much, people rushed towards the city in hordes with the sole aim of grabbing as much gold as they could.\nQ. However, little did they realize about the impending hardships they would have to face on their way to the city: miles of mud, unfriendly forests, hungry beasts and inimical local lords - all of which would reduce their chances of getting gold to almost zero.\nR. All of them thought that easily they could lay their hands on gold and become wealthy overnight.\nS. About a hundred years ago, the news that gold had been discovered in Kolar spread like wildfire and the whole State was in raptures.", options: ["S-P-R-Q", "S-R-P-Q", "P-S-R-Q", "P-R-S-Q"] },
+            7: { text: "If HIDE and CAGE are coded as 19-23-7-11 and 5-2-17-11 respectively, then what is the code for HIGH ?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            8: { text: "The given figure is reflected about the horizontal dashed line and then rotated clockwise by 90° about an axis perpendicular to the plane of the figure.\n\nWhich one of the following options correctly shows the resultant figure ?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            9: { text: "Which one of the following options has the correct sequence of objects arranged in the increasing number of mirror lines (lines of symmetry) ?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            10: { text: "A final year student appears for placement interview in two companies, S and T. Based on her interview performance, she estimates the probability of receiving job offers from companies S and T to be 0.8 and 0.6, respectively. Let p be the probability that she receives job offers from both the companies. Select the most appropriate option.", options: ["Option A", "Option B", "Option C", "Option D"] },
+
+            // --- Tech 1M (T1) ---
+            11: { text: "Four fair coins are tossed simultaneously. The probability that at least one tail turns up is", options: ["1/16", "15/16", "7/8", "1/2"] },
+            12: { text: "Let λ = 2i - j + k and B = i + j, where i, j, and k are unit vectors. The projection of B on λ is", options: ["sqrt(6)/2", "3/sqrt(6)", "sqrt(2)/3", "2/sqrt(3)"] },
+            13: { text: "The value of lim (x -> pi/2) (cos x / (x - pi/2)) is", options: ["0", "1", "-1", "undefined"] },
+            14: { text: "Which ONE of the following CANNOT be obtained from pressure transient analysis in well testing?", options: ["Permeability", "Skin factor", "Drainage area", "Porosity"] },
+            15: { text: "The primary objective of the electrostatic grid in electrostatic heater-treater used in crude oil processing is to", options: ["Option A", "Option B", "Option C", "Option D"] },
+            16: { text: "The maximum Polished Rod Load (PRL) in the operation of the sucker rod pump is observed near the", options: ["Option A", "Option B", "Option C", "Option D"] },
+            17: { text: "Four curves designated as I, II, III, and IV are shown in the figure. Pb is the bubble point pressure of a crude oil at the given temperature.\n\nWhich ONE of the following options correctly depicts the solubility of asphaltene (qa) in the crude oil with pressure (P) at a given temperature?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            18: { text: "C1, C2, and C3 are the Dietz shape factors of three reservoirs with circular, square, and rectangular shape of drainage area, respectively. The well is located at the geometric center of the reservoir.\n\nWhich ONE of the following options is CORRECT about the shape factors?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            19: { text: "Four curves designated as I, II, III, and IV are shown in the figure. qa is the bottomhole oil flow rate, qs is the surface oil flow rate, and Bo is the oil formation volume factor.\n\nWhich ONE of the following curves depicts the minimum wellbore storage effect?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            20: { text: "Match the entries in GROUP I with the entries in GROUP II.\n\nGROUP I:\n(P) Liquid hold-up\n(Q) Liquid carryover\n(R) Gas blowby\n(S) Gas dehydration\n\nGROUP II:\n(I) Water removal\n(II) Free gas escaping with liquid phase\n(III) Free liquid escaping with gas phase\n(IV) Fraction of pipe volume occupied by liquid", options: ["P-IV, Q-III, R-II, S-I", "P-I, Q-II, R-III, S-IV", "P-IV, Q-II, R-III, S-I", "P-III, Q-IV, R-I, S-II"] },
+            21: { text: "Which ONE of the following rocks shows the highest reading in the natural gamma ray log ?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            22: { text: "Crude oil denser than pure water has the API gravity", options: ["less than 10°", "between 10° and 20°", "between 20° and 60°", "more than 60°"] },
+            23: { text: "Which ONE of the following options is CORRECT in relation to the standard drill pipe?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            24: { text: "Four different multilateral well patterns (Forked, Branched, Dual opening and Splayed) are shown in the figure.\n\nWhich ONE of the following options correctly identifies the multilateral well patterns?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            25: { text: "For a hydrocarbon reservoir, the following parameters are used in the general material balance equation (MBE).\n\nN = Initial (original) oil in place, stb\nG = Initial volume of gas cap, scf\nm = Ratio of initial volume of gas cap to volume of oil initial in place, rb/rb\nSwi = Initial water saturation\nSoi = Initial oil saturation\nBoi = Initial oil formation volume factor, rb/stb\nBgi = Initial gas formation volume factor, rb/scf\n\nThe total pore volume (in rb) of the reservoir is", options: ["Option A", "Option B", "Option C", "Option D"] },
+            26: { text: "Which of the following statement(s) is/are CORRECT ?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            27: { text: "Which of the following statement(s) is/are CORRECT about the chemicals used for the processing of sour crude oil and natural gas?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            28: { text: "Consider the following diffusivity equation for the radial flow of a fluid in an infinite and homogeneous reservoir.\n(1/r)*(d/dr)(r*(dP/dr)) = (1/eta)*(dP/dt)\nwhere, P denotes pressure, r is the radial distance from the centre of the wellbore, t denotes time, and, eta is the diffusivity constant. The initial pressure of the reservoir is Pi.\n\nThe condition(s) used in the derivation of analytical solution of the above equation for pressure transient analysis in an infinite acting reservoir is/are:", options: ["Option A", "Option B", "Option C", "Option D"] },
+            29: { text: "Which of the following offshore drilling platform(s) has/have legs on the seabed?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            30: { text: "Which of the following statement(s) is/are CORRECT about polymer flooding?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            31: { text: "The hoisting system of a drilling rig contains seven ideal sheaves with hook load of 3.0 x 10^5 kg.\n\nThe static derrick load is _________ x 10^5 kg (rounded off to one decimal place).", type: "nat" },
+            32: { text: "The product of the roots of the equation x^4 + 1 = 0 is _______ (answer in integer).", type: "nat" },
+            33: { text: "Reservoir Quality Index (RQI) based on Kozeny-Carman equation as a function (f) of permeability (k in mD) and porosity (φ in fraction) is given by\n\nRQI = Cf(k, φ)\n\nwhere, C is a constant with a value of 0.0314.\n\nIf a carbonate reservoir has the permeability of 152 mD and the porosity of 0.18, then the RQI is __________ μm (rounded off to two decimal places).", type: "nat" },
+            34: { text: "The ratio of number of production to injection wells for a regular Seven-Spot pattern is ________ (rounded off to one decimal place).", type: "nat" },
+            35: { text: "Natural gas is produced at a flow rate of 2 MMscf / day at the wellhead having temperature and pressure of 560° R and 200 psi, respectively. The apparent molecular weight and the compressibility factor (z) of the gas are estimated to be 20 g / g-mole and 0.8, respectively, at wellhead conditions.\n\nThe gas formation volume factor (Bg) at the wellhead condition is ________ x 10^-2 ft^3/scf (rounded off to one decimal place).", type: "nat" },
+
+            // --- Tech 2M (T2) ---
+            36: { text: "If dy/dx + y = x, and y(0) = 0, then the value of y(1) is", options: ["Option A", "Option B", "Option C", "Option D"] },
+            37: { text: "Let f(x) = ln x. The first derivative f'(x) is to be calculated at x = 1 using numerical differentiation. f'(1) is calculated using first order forward difference (f'_{FD}), first order backward difference (f'_{BD}), and second order central difference (f'_{CD}), using interval width h = 0.1.\n\nThe CORRECT order of the values of f'_{FD}, f'_{BD}, and f'_{CD} is", options: ["Option A", "Option B", "Option C", "Option D"] },
+            38: { text: "Three different pressure profiles are shown in the figure. CSD is Casing Setting Depth.\n\nMatch the entries in GROUP I with the entries in GROUP II.\n\nGROUP I:\n(P) Profile 1\n(Q) Profile 2\n(R) Profile 3\n\nGROUP II:\n(I) Reduced wellbore integrity due to weak formation\n(II) Reduced wellbore integrity due to weak casing\n(III) Full wellbore integrity", options: ["Option A", "Option B", "Option C", "Option D"] },
+            39: { text: "Match the well logging methods in GROUP I with their corresponding measured parameters in GROUP II.\n\nGROUP I:\n(P) Neutron log\n(Q) Density log\n(R) Microspherically Focused Log (MSFL)\n(S) Sonic log\n\nGROUP II:\n(I) Resistivity in the flushed/invaded zone\n(II) Hydrogen ion concentration in the formation\n(III) Interval transit time of a compressional wave\n(IV) Electron density of the formation", options: ["Option A", "Option B", "Option C", "Option D"] },
+            40: { text: "A drilling fluid with time-dependent rheology is used for the rotary drilling of a reservoir. The following equation describes the dependence of shear stress (τ) on shear rate (γ̇).\n\nτ + (μ_0/α)*(dτ/dt) = μ_0*γ̇\n\nwhere, μ_0 and α are constants.\n\nIf the rotation of the drill pipe is stopped at time t = 0, then the relaxation behavior of the fluid stress with time is", options: ["Option A", "Option B", "Option C", "Option D"] },
+            41: { text: "Classification of kerogen is based on the relative amount of Carbon (C), Hydrogen (H) and Oxygen (O).\n\nWhich ONE of the following options is CORRECT about Type II kerogen?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            42: { text: "The eigenvalues of the matrix\n\n[ 3 -1  1 ]\n[-1  5 -1 ]\n[ 1 -1  3 ]\n\nare λ_1, λ_2, and λ_3.\n\nThe value of λ_1*λ_2*λ_3 / (λ_1 + λ_2 + λ_3) is", options: ["Option A", "Option B", "Option C", "Option D"] },
+            43: { text: "A stationary tank is cylindrical in shape with two hemispherical ends and is horizontal, as shown in the figure. R is the radius of the cylinder as well as of the hemispherical ends. The tank is half filled with an oil of density ρ and the rest of the space in the tank is occupied by air. The air pressure, inside the tank as well as outside it, is atmospheric. The acceleration due to gravity (g) acts vertically downward.\n\nThe net horizontal force applied by the oil on the right hemispherical end (shown by the bold outline in the figure) is", options: ["Option A", "Option B", "Option C", "Option D"] },
+            44: { text: "If a function f(x) is continuous in the closed interval [a, b] and the first derivative f'(x) exists in the open interval (a, b), then according to the Lagrange's mean value theorem\n\n(f(b) - f(a)) / (b - a) = f'(c)\n\nIf a = 0, b = 1.5, and f(x) = x(x - 1)(x - 2), then the value(s) of c in [a, b] is/are", options: ["Option A", "Option B", "Option C", "Option D"] },
+            45: { text: "Which of the following logging tool(s) underestimate(s) porosity in a gas-bearing formation?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            46: { text: "The effect of pressure on various properties of black oil is shown in the figure. The bubble point pressure is P_b.\n\nWhich of the following option(s) is/are CORRECT?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            47: { text: "Which of the following definition(s) related to fire and explosion is/are CORRECT?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            48: { text: "Which of the following option(s) is/are CORRECT for well testing analysis of a reservoir?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            49: { text: "In a capillary rise experiment with a capillary tube of length L_1, water rises to a height h such that h < L_1.\nIf the capillary tube is cut to a length L_2 such that L_2 < h, and the experiment is repeated, which of the following statements is/are CORRECT?", options: ["Option A", "Option B", "Option C", "Option D"] },
+            50: { text: "The formation resistivity factor (F) is related to the formation porosity (φ) in a water-bearing carbonate formation by the following correlation\n\nF = 0.9 / φ^2\n\nwhere φ is in fraction. The resistivity of the invaded zone of the formation obtained by the Microspherically Focused Log (MSFL) is 4.5 Ω m, and the resistivity of the mud-filtrate is 0.05 Ω m.\n\nThe formation porosity is _______ % (rounded off to one decimal place).", type: "nat" },
+            51: { text: "The drainage oil-water capillary pressure data for a core retrieved from a homogeneous isotropic reservoir is listed in the table. The reservoir top is at 4000 ft from the surface and the water-oil contact (WOC) depth is at 4100 ft.\n\nAssume the densities of water and oil at reservoir conditions are 1.04 g/cc and 0.84 g/cc, respectively. The acceleration due to gravity is 980 cm/s^2. The interfacial tension between oil and water is 35 dynes/cm and the contact angle is 0°.\n\nThe depth of free-water level (FWL) is at _______ ft (rounded off to one decimal place).", type: "nat" },
+            52: { text: "The porosity of a formation with matrix density of 2.65 g/cc and fluid density of 1.0 g/cc is 0.15. The formation has shear modulus of 30 GPa and bulk modulus of 36 GPa.\n\nThe compressional wave velocity in the formation is _______ x 10^3 m/s (rounded off to two decimal places).", type: "nat" },
+            53: { text: "The hydrostatic pressure gradient in a vertical well drilled in a relaxed depositional basin is 0.452 psi/ft. Assume that the gradient of effective horizontal stress with depth is constant in the drilling zone and has a value of 9.96 x 10^-2 psi/ft. The casing shoe is at 4000 ft depth.\n\nWhile drilling the bore hole below the casing shoe with 10 ppg mud, the maximum allowed standpipe pressure is _______ psi (rounded off to one decimal place).\n\n(Note: 1 ppg mud is equivalent to 0.052 psi/ft.)", type: "nat" },
+            54: { text: "A vertical well is drilled up to a depth of 4000 ft. Further drilling starts with 10 ppg of fresh mud and 50000 lbf weight on bit (WOB). An equivalent circulation density (ECD) of 10.75 ppg was recorded. The total circulation pressure loss is estimated to be 110 psi. The steel density is 65.5 ppg.\n\nThe decrease in hook load is _______ lbf (rounded off to one decimal place).\n\n(Note: 1 ppg mud is equivalent to 0.052 psi/ft.)", type: "nat" },
+            55: { text: "A horizontal well is planned with two radial sections to land the target at an angle of 90°. The total vertical depth (TVD) between the surface and the target is 8000 ft. The buildup rate is 6° per 100 ft in the first section and 9° per 100 ft in the second section. The total angle built by the second section is 30°.\n\nThe distance of the first kickoff point from the surface is _______ ft (rounded off to one decimal place).", type: "nat" },
+            56: { text: "The laboratory analysis data obtained from the core is as follows:\n\nWeight of clean dry core in air = 30 g\nWeight of core completely saturated with oil = 32 g\nWeight of saturated core completely immersed in oil = 24 g\n\nIf the density of oil used for saturation of core during the experiment is 0.88 g/cc, then the effective porosity of the core is _______ % (rounded off to two decimal places).", type: "nat" },
+            57: { text: "The Buckley Leverett frontal advance theory is employed to evaluate the performance of the water flooding operation in a horizontal reservoir.\n\nThe following data are given:\n\nCross-sectional flow area = 40000 ft^2\nPayzone thickness = 20 ft\nPorosity = 20%\nWater injection rate = 1000 rb/day\nDistance between injection and production well = 1000 ft\nCumulative pore volume of water injected (PVWI) at breakthrough = 0.5\n\nThe time of breakthrough is _______ days (rounded off to one decimal place).\n\n(Use: 1 bbl = 5.615 ft^3)", type: "nat" },
+            58: { text: "A hydraulically fractured vertical well has fracture permeability of 4000 mD, reservoir permeability of 80 mD, fracture width of 0.12 in, and fracture half-length of 1000 ft.\n\nDimensionless fracture conductivity is _______ x 10^-4 (rounded off to one decimal place).", type: "nat" },
+            59: { text: "An electrical submersible pump is to be installed to lift oil of 30° API in a 10000 ft deep well. The oil formation volume factor (B_o) is 1.25 rb/stb. The desired flow rate is 8000 stb/day. Minimum suction pressure of the chosen pump is 200 psi. Inflow performance relationship shows a flowing bottomhole pressure of 2820 psi at the desired flow rate.\n\nAssuming casing pressure and weight of the gas in the annulus to be negligible, the minimum pump setting depth is _______ ft (rounded off to one decimal place).", type: "nat" },
+            60: { text: "Log-log plot of pressure drop (Δp) versus time (t) obtained using well test data is matched with one of the Gringarten type curves. Thereafter, a point on the type curve is chosen with P_D = 10 and t_D/C_D = 100, where P_D, t_D, and C_D are dimensionless pressure, dimensionless time, and dimensionless wellbore storage, respectively. The corresponding match point on the log-log plot is Δp = 250 psi and t = 10 hrs. Oil flow rate is 500 rb/day. Viscosity of oil is 1.5 cP. Thickness of the reservoir is 10 ft and formation volume factor of oil is 1.2 rb/stb.\n\nThe permeability of the reservoir is _______ mD (rounded off to one decimal place).", type: "nat" },
+            61: { text: "Correlation equations for gas compressibility factor (z) and viscosity (μ) as functions of pressure (p) are as given below.\n\nz = C_1 p^{-0.25}; μ = C_2 p^{1.25}\n\nwhere, C_1 and C_2 are constants, consistent with the field units (pressure p in psi, and viscosity μ in cP), and have values 1.96 and 7 x 10^-4, respectively.\n\nReal gas pseudo pressure corresponding to a pressure of 2500 psi is _______ x 10^8 psi^2/cP (rounded off to two decimal places).", type: "nat" },
+            62: { text: "An isotropic and homogeneous oil reservoir has a porosity of 20%, thickness of 20 ft and total compressibility of 15 x 10^-6 psi^-1. Variation of flowing bottomhole pressure (p_wf) with time (t) under pseudo steady state of a drawdown test in the well (under radial flow condition) is given as\n\np_wf = 2850 - 5 t\n\nThe pressure is in psi and time is in hours. During the well test, the oil flow rate is 1800 rb/day.\n\nThe drainage area of the reservoir is _______ acres (rounded off to two decimal places).\n\n(Use: 1 acre = 43560 ft^2)", type: "nat" },
+            63: { text: "A production tubing string of length 1500 m is tightly held by packers to prevent any expansion in either direction. Production of hot gases from the reservoir increases the temperature of the tubing by 20° C. The Young's modulus of elasticity of the tubing material is 2 x 10^11 N/m^2, and the linear coefficient of thermal expansion is 5 x 10^-6 per °C.\n\nAssuming no radial expansion, and neglecting the weight of the gas in the tubing and its viscosity, the increase in the stress of the tubing due to temperature rise is _______ N/m^2 (rounded off to two decimal places).", type: "nat" },
+            64: { text: "A homogeneous rock layer Q of density 2600 kg/m^3 is lying below homogeneous rock layer P of density 2400 kg/m^3. A compressional wave travels from P to Q. On reaching the interface of P and Q, this wave is incident normally and gets reflected and refracted. The velocity of the compressional wave is 2.7 km/s in the rock layer P and 3.5 km/s in layer Q.\n\nThe ratio of reflection coefficient to the transmission coefficient at the interface is _______ (rounded off to two decimal places).", type: "nat" },
+            65: { text: "A Newtonian fluid is transported through a smooth horizontal pipe of diameter 1 m at a flow rate of 3.14 m^3/s. The length of the pipe is 1 km. The viscosity of the oil is 0.02 Pa.s and its density is 800 kg/m^3. Consider the Darcy friction factor (f) for turbulent flow in a smooth pipe is given as\n\nf = 0.316 / Re^{0.25}\n\nwhere Re is the Reynolds number.\n\nAssuming fully-developed flow in the pipe, the pressure drop due to the frictional effect is _______ kPa (rounded off to two decimal places).", type: "nat" }
+        };
+
+        let questionsData = {};
+        if (testYear === '2025') {
+            questionsData = transcribedQuestions;
+        } else if (testYear === 'custom') {
+            const stored = localStorage.getItem('customTestQuestions');
+            if (stored) questionsData = JSON.parse(stored);
+        }
+
+        let currentSection = 'GA';
+        let currentQuestionGlobal = 1;
+        let userResponses = {};
+
+        for (let i = 1; i <= 65; i++) {
+            userResponses[i] = { option: null, status: 'not-visited' };
+        }
+
+        // --- Logic ---
+        function loadSection(key) {
+            currentSection = key;
+            document.getElementById('activeSectionLabel').textContent = sections[key].name;
+            document.querySelectorAll('.section-tab').forEach(t => t.classList.toggle('active', t.dataset.section === key));
+            renderPalette();
+            loadQuestion(sections[key].offset + 1);
+        }
+
+        const _pageImageCache = {};
+        function loadPageImage(pageNum) {
+            return new Promise((resolve) => {
+                if (_pageImageCache[pageNum]) return resolve(_pageImageCache[pageNum]);
+                const req = indexedDB.open('GateCrusherDB', 3);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('pageImages')) db.createObjectStore('pageImages');
+                    if (!db.objectStoreNames.contains('pdfs')) db.createObjectStore('pdfs');
+                };
+                req.onsuccess = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('pageImages')) return resolve(null);
+                    const tx = db.transaction('pageImages', 'readonly');
+                    const getReq = tx.objectStore('pageImages').get(`page_${pageNum}`);
+                    getReq.onsuccess = () => { _pageImageCache[pageNum] = getReq.result || null; resolve(getReq.result || null); };
+                    getReq.onerror = () => resolve(null);
+                };
+                req.onerror = () => resolve(null);
+            });
+        }
+
+        function loadQuestion(num) {
+            currentQuestionGlobal = num;
+            const fallbackText = `Refer to the Question Paper PDF for Question ${num}. Click "Question Paper" at the bottom right to view the PDF.`;
+            const q = questionsData[num] || { text: fallbackText, options: ["A", "B", "C", "D"] };
+            const sec = sections[currentSection];
+
+            if (userResponses[num].status === 'not-visited') userResponses[num].status = 'visited';
+
+            document.getElementById('qNumDisplay').textContent = num;
+            document.getElementById('posMarks').textContent = sec.posMarks;
+            document.getElementById('negMarks').textContent = sec.negMarks;
+
+            const qTextEl = document.getElementById('qText');
+            if (q.text === '__PDF_IMAGE__' && q.pageNum) {
+                qTextEl.innerHTML = '<div style="color:#94a3b8;font-size:13px;">Loading PDF page...</div>';
+                loadPageImage(q.pageNum).then(dataUrl => {
+                    if (dataUrl) {
+                        qTextEl.innerHTML = `<img src="${dataUrl}" class="pdf-question-image" alt="Question ${num}" /><div class="pdf-page-label">PDF Page ${q.pageNum}</div>`;
+                    } else {
+                        qTextEl.innerHTML = `<div style="color:#ef4444;">Could not load page. Use "Question Paper" to view PDF.</div>`;
+                    }
+                });
+            } else {
+                qTextEl.innerHTML = q.text.replace(/\n/g, '<br>');
+            }
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            if (q.type === 'nat') {
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.className = 'nat-input';
+                input.placeholder = "Enter Your Answer...";
+                input.value = userResponses[num].natText || '';
+                input.oninput = (e) => { userResponses[num].natText = e.target.value; };
+                container.appendChild(input);
+            } else {
+                q.options.forEach((opt, idx) => {
+                    const div = document.createElement('div');
+                    div.className = `option-item ${userResponses[num].option === idx ? 'selected' : ''}`;
+                    div.innerHTML = `<div class="option-radio"></div><span>${opt}</span>`;
+                    div.onclick = () => { userResponses[num].option = idx; loadQuestion(num); };
+                    container.appendChild(div);
+                });
+            }
+
+            renderPalette();
+            updateStats();
+        }
+
+        function clearResponse() {
+            userResponses[currentQuestionGlobal].option = null;
+            userResponses[currentQuestionGlobal].natText = '';
+            // Return to visited/not-answered state
+            userResponses[currentQuestionGlobal].status = 'visited';
+            loadQuestion(currentQuestionGlobal);
+        }
+
+        function hasAnswered(num) {
+            const q = questionsData[num] || {};
+            if (q.type === 'nat') return !!userResponses[num].natText;
+            return userResponses[num].option !== null;
+        }
+
+        function saveAndNext() {
+            if (hasAnswered(currentQuestionGlobal)) {
+                userResponses[currentQuestionGlobal].status = 'answered'; // Green
+            } else {
+                userResponses[currentQuestionGlobal].status = 'not-answered'; // Red
+            }
+            moveToNext();
+        }
+
+        function markForReview() {
+            if (hasAnswered(currentQuestionGlobal)) {
+                userResponses[currentQuestionGlobal].status = 'marked-answered'; // Violet
+            } else {
+                userResponses[currentQuestionGlobal].status = 'marked'; // Yellow
+            }
+            moveToNext();
+        }
+
+        function moveToNext() {
+            if (currentQuestionGlobal < 65) {
+                if (currentQuestionGlobal === 10) loadSection('T1');
+                else if (currentQuestionGlobal === 35) loadSection('T2');
+                else loadQuestion(currentQuestionGlobal + 1);
+            } else {
+                renderPalette();
+                updateStats();
+                if (confirm("You have reached the end of the test. Do you want to submit your test?")) {
+                    submitTest();
+                }
+            }
+        }
+
+        function renderPalette() {
+            const palette = document.getElementById('questionPalette');
+            palette.innerHTML = '';
+            const sec = sections[currentSection];
+            for (let i = 1; i <= sec.end; i++) {
+                const glob = sec.offset + i;
+                const div = document.createElement('div');
+                div.className = `palette-number p-${userResponses[glob].status} ${glob === currentQuestionGlobal ? 'active' : ''}`;
+                div.textContent = i;
+                div.onclick = () => loadQuestion(glob);
+                palette.appendChild(div);
+            }
+        }
+
+        function updateStats() {
+            let ans = 0, mrd = 0, nv = 0, ma = 0, na = 0;
+            for (let i = 1; i <= 65; i++) {
+                const s = userResponses[i].status;
+                if (s === 'answered') ans++;
+                else if (s === 'marked') mrd++;
+                else if (s === 'marked-answered') ma++;
+                else if (s === 'not-visited') nv++;
+                else if (s === 'not-answered') na++;
+            }
+            document.getElementById('sAnswered').textContent = ans;
+            document.getElementById('sMarked').textContent = mrd;
+            document.getElementById('sNotVisited').textContent = nv;
+            document.getElementById('sMarkedAnswered').textContent = ma;
+            document.getElementById('sNotAnswered').textContent = na;
+        }
+
+        function submitTest() {
+            if (confirm("Are you sure you want to submit the test? You will not be able to return.")) {
+                const payload = {
+                    testYear: testYear,
+                    timeLeft: document.getElementById('timer').textContent,
+                    responses: userResponses
+                };
+                localStorage.setItem('gateTestSubmission', JSON.stringify(payload));
+                window.location.href = 'analytics.html';
+            }
+        }
+
+        // --- Modals ---
+        function openQuestionPaper() {
+            const modal = document.getElementById('qpModal');
+            const list = document.getElementById('qpList');
+            const sec = sections[currentSection];
+            document.getElementById('modalSecTitle').textContent = sec.name;
+
+            const pdfViewer = document.getElementById('pdfViewer');
+            if (testYear === 'custom') {
+                const request = indexedDB.open('GateCrusherDB', 3);
+                request.onsuccess = (e) => {
+                    const db = e.target.result;
+                    if (db.objectStoreNames.contains('pdfs')) {
+                        const tx = db.transaction('pdfs', 'readonly');
+                        const getReq = tx.objectStore('pdfs').get('customPdf');
+                        getReq.onsuccess = (e) => {
+                            const file = e.target.result;
+                            if (file) {
+                                const url = URL.createObjectURL(file);
+                                pdfViewer.src = url;
+                            }
+                        };
+                    }
+                };
+            } else {
+                pdfViewer.src = `assets/pdfs/PE_${testYear}.pdf`;
+            }
+
+            list.innerHTML = '';
+            for (let i = 1; i <= sec.end; i++) {
+                const glob = sec.offset + i;
+                const q = questionsData[glob] || { text: "Sample Question Content..." };
+                const item = document.createElement('div');
+                item.className = 'qp-item';
+                item.innerHTML = `
+                    <div class="qp-header">
+                        <span>Question: ${glob}</span>
+                        <span class="qp-marks">Marks: +${Number(sec.posMarks).toFixed(2)}</span>
+                    </div>
+                    <div class="qp-text">${q.text}</div>
+                `;
+                list.appendChild(item);
+            }
+            toggleQPView(testYear === 'custom' ? 'pdf' : 'list');
+            modal.style.display = 'flex';
+        }
+
+        function toggleQPView(mode) {
+            const list = document.getElementById('qpList');
+            const pdf = document.getElementById('pdfViewer');
+            const btnList = document.getElementById('btnListView');
+            const btnPdf = document.getElementById('btnPdfView');
+
+            if (mode === 'list') {
+                list.style.display = 'block';
+                pdf.style.display = 'none';
+                btnList.classList.add('active');
+                btnPdf.classList.remove('active');
+            } else {
+                list.style.display = 'none';
+                pdf.style.display = 'block';
+                btnList.classList.remove('active');
+                btnPdf.classList.add('active');
+            }
+        }
+
+        function openCalculator() { document.getElementById('calcModal').style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        // --- Calc Logic ---
+        let calcVal = "0";
+        function calcIn(n) { if (calcVal === "0") calcVal = n; else calcVal += n; updateCalc(); }
+        function calcClear() { calcVal = "0"; updateCalc(); }
+        function calcAction(a) { if (a === 'back') calcVal = calcVal.length > 1 ? calcVal.slice(0, -1) : "0"; updateCalc(); }
+        function calcSolve() { try { calcVal = eval(calcVal).toString(); } catch { calcVal = "Error"; } updateCalc(); }
+        function updateCalc() { document.getElementById('calcResult').textContent = calcVal; }
+
+        // --- Review Mode Ends ---
+        document.querySelectorAll('.section-tab').forEach(t => t.onclick = () => loadSection(t.dataset.section));
+        loadSection('GA');
+    </script>
+</body>
+
+</html>

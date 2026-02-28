@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — GateCrusher</title>
+    <meta name="description"
+        content="Your GATE PE mission control dashboard. Access PYQs, test series, analytics, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- PDF.js for rendering PDF pages including images/diagrams -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- Tesseract.js for client-side OCR -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- DASHBOARD NAVBAR                            -->
+    <!-- ═══════════════════════════════════════════ -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <rect x="2" y="2" width="28" height="28" rx="8" stroke="url(#logoGrad)" stroke-width="2.5" />
+                        <path d="M10 22V10h6a4 4 0 010 8h-6" stroke="url(#logoGrad)" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M16 18l6 4" stroke="#9DFF00" stroke-width="2.5" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#9DFF00" />
+                                <stop offset="1" stop-color="#00E5FF" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Gate<span class="logo-accent">Crusher</span></span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#past-papers" class="nav-link">Past Papers</a>
+                <a href="#test-series" class="nav-link">Test Series</a>
+                <a href="#stats" class="nav-link">Stats</a>
+                <a href="forum.html" class="nav-link">Forum</a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar">SG</div>
+                    <span class="user-name">Sagar</span>
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M4 6l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- DASHBOARD WELCOME HEADER                    -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="dashboard-header">
+        <div class="container">
+            <div class="dash-welcome">
+                <div>
+                    <h1 class="dash-title">Welcome back, <span class="text-gradient">Sagar</span> 👋</h1>
+                    <p class="dash-subtitle">Continue your GATE PE preparation. You're making great progress!</p>
+                </div>
+                <div class="dash-quick-stats">
+                    <div class="dqs-item">
+                        <div class="dqs-value">75%</div>
+                        <div class="dqs-label">Overall Progress</div>
+                        <div class="progress-bar" style="width:120px">
+                            <div class="progress-fill" style="width:75%"></div>
+                        </div>
+                    </div>
+                    <div class="dqs-item">
+                        <div class="dqs-value">12</div>
+                        <div class="dqs-label">Days Streak 🔥</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FEATURES SECTION                            -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge"><span class="badge-dot"></span><span>Features</span></div>
+                <h2 class="section-title">Everything You Need to <span class="text-gradient">Dominate GATE PE</span>
+                </h2>
+                <p class="section-subtitle">A complete mission control system built specifically for Petroleum
+                    Engineering aspirants.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></div>
+                    </div>
+                    <h3 class="feature-title">Full-Length Previous Year Papers</h3>
+                    <p class="feature-desc">Access complete GATE PE papers from 2010-2025 with detailed solutions and
+                        performance analytics.</p>
+                    <div class="feature-tag">15+ Years</div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon feature-icon-cyan"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 6h16M4 12h8m-8 6h16" stroke-linecap="round" />
+                                <circle cx="18" cy="12" r="3" />
+                            </svg></div>
+                    </div>
+                    <h3 class="feature-title">Subject-Wise Practice Mode</h3>
+                    <p class="feature-desc">Master each subject individually — Reservoir, Drilling, Production, and more
+                        with focused practice sets.</p>
+                    <div class="feature-tag feature-tag-cyan">8 Subjects</div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon feature-icon-purple"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></div>
+                    </div>
+                    <h3 class="feature-title">Full-Length & Subject Test Series</h3>
+                    <p class="feature-desc">Simulate real exam conditions with timed full-length mocks and subject-wise
+                        tests with instant evaluation.</p>
+                    <div class="feature-tag feature-tag-purple">20+ Tests</div>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon feature-icon-orange"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></div>
+                    </div>
+                    <h3 class="feature-title">Community Forum</h3>
+                    <p class="feature-desc">Connect with fellow GATE PE aspirants, discuss strategies, share resources,
+                        and solve doubts together.</p>
+                    <div class="feature-tag feature-tag-orange">Active</div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></div>
+                    </div>
+                    <h3 class="feature-title">Cut-Off Analysis</h3>
+                    <p class="feature-desc">Year-by-year GATE PE cut-off trends with category-wise breakdown. Know
+                        exactly where you stand.</p>
+                    <div class="feature-tag">Updated</div>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon feature-icon-cyan"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></div>
+                    </div>
+                    <h3 class="feature-title">Paper Analysis</h3>
+                    <p class="feature-desc">Deep-dive into question patterns, topic weightage, difficulty distribution,
+                        and marking schemes.</p>
+                    <div class="feature-tag feature-tag-cyan">In-Depth</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PAST PAPERS SECTION                         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="past-papers" id="past-papers">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge"><span class="badge-dot"></span><span>Previous Year Papers</span></div>
+                <h2 class="section-title">Conquer Every <span class="text-gradient">Past Paper</span></h2>
+                <p class="section-subtitle">Access fully solved PYQs from 2010–2025. Practice in full-length or break
+                    down by subject & topic.</p>
+            </div>
+
+            <div class="papers-tabs">
+                <button class="tab-btn active" data-tab="full-length">Full Length</button>
+                <button class="tab-btn" data-tab="subject-wise">Subject Wise</button>
+                <button class="tab-btn" data-tab="topic-wise">Topic Wise</button>
+            </div>
+
+            <div class="papers-grid">
+                <div class="paper-card">
+                    <div class="paper-year">2025</div>
+                    <div class="paper-meta"><span class="paper-label">GATE PE</span><span
+                            class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                fill="none">
+                                <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                    stroke-width="1.2" />
+                                <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>Unlocked</span></div>
+                    <div class="paper-info">65 Questions · 100 Marks · 3 Hours</div>
+                    <div class="paper-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div><span class="progress-text">75% Complete</span>
+                    </div>
+                    <div class="paper-actions">
+                        <a href="instructions.html?test=2025" class="btn btn-primary btn-sm">Start Test</a>
+                        <a href="practice.html?test=2025" class="btn btn-glass btn-sm">Practice</a>
+                        <a href="assets/pdfs/PE_2025.pdf" target="_blank" class="btn btn-glass btn-sm">PDF</a>
+                    </div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-year">2024</div>
+                    <div class="paper-meta"><span class="paper-label">GATE PE</span><span
+                            class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                fill="none">
+                                <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                    stroke-width="1.2" />
+                                <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>Unlocked</span></div>
+                    <div class="paper-info">65 Questions · 100 Marks · 3 Hours</div>
+                    <div class="paper-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div><span class="progress-text">Completed ✓</span>
+                    </div>
+                    <div class="paper-actions">
+                        <a href="instructions.html?test=2024" class="btn btn-primary btn-sm">Start Test</a>
+                        <a href="practice.html?test=2024" class="btn btn-glass btn-sm">Practice</a>
+                        <a href="assets/pdfs/PE_2024.pdf" target="_blank" class="btn btn-glass btn-sm">PDF</a>
+                    </div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-year">2023</div>
+                    <div class="paper-meta"><span class="paper-label">GATE PE</span><span
+                            class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                fill="none">
+                                <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                    stroke-width="1.2" />
+                                <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>Unlocked</span></div>
+                    <div class="paper-info">65 Questions · 100 Marks · 3 Hours</div>
+                    <div class="paper-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div><span class="progress-text">45% Complete</span>
+                    </div>
+                    <div class="paper-actions">
+                        <a href="instructions.html?test=2023" class="btn btn-primary btn-sm">Start Test</a>
+                        <a href="practice.html?test=2023" class="btn btn-glass btn-sm">Practice</a>
+                        <a href="assets/pdfs/PE_2023.pdf" target="_blank" class="btn btn-glass btn-sm">PDF</a>
+                    </div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-year">2022</div>
+                    <div class="paper-meta"><span class="paper-label">GATE PE</span><span
+                            class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                fill="none">
+                                <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                    stroke-width="1.2" />
+                                <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>Unlocked</span></div>
+                    <div class="paper-info">65 Questions · 100 Marks · 3 Hours</div>
+                    <div class="paper-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 20%"></div>
+                        </div><span class="progress-text">20% Complete</span>
+                    </div>
+                    <div class="paper-actions">
+                        <a href="instructions.html?test=2022" class="btn btn-primary btn-sm">Start Test</a>
+                        <a href="practice.html?test=2022" class="btn btn-glass btn-sm">Practice</a>
+                        <a href="assets/pdfs/PE_2022.pdf" target="_blank" class="btn btn-glass btn-sm">PDF</a>
+                    </div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-year">2021</div>
+                    <div class="paper-meta"><span class="paper-label">GATE PE</span><span
+                            class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                fill="none">
+                                <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                    stroke-width="1.2" />
+                                <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>Unlocked</span></div>
+                    <div class="paper-info">65 Questions · 100 Marks · 3 Hours</div>
+                    <div class="paper-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div><span class="progress-text">0% Complete</span>
+                    </div>
+                    <div class="paper-actions">
+                        <a href="instructions.html?test=2021" class="btn btn-primary btn-sm">Start Test</a>
+                        <a href="practice.html?test=2021" class="btn btn-glass btn-sm">Practice</a>
+                        <a href="assets/pdfs/PE_2021.pdf" target="_blank" class="btn btn-glass btn-sm">PDF</a>
+                    </div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-year">2020</div>
+                    <div class="paper-meta"><span class="paper-label">GATE PE</span><span
+                            class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                fill="none">
+                                <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                    stroke-width="1.2" />
+                                <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>Unlocked</span></div>
+                    <div class="paper-info">65 Questions · 100 Marks · 3 Hours</div>
+                    <div class="paper-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div><span class="progress-text">0% Complete</span>
+                    </div>
+                    <div class="paper-actions">
+                        <a href="instructions.html?test=2020" class="btn btn-primary btn-sm">Start Test</a>
+                        <a href="practice.html?test=2020" class="btn btn-glass btn-sm">Practice</a>
+                        <a href="assets/pdfs/PE_2020.pdf" target="_blank" class="btn btn-glass btn-sm">PDF</a>
+                    </div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-year">2019</div>
+                    <div class="paper-meta"><span class="paper-label">GATE PE</span><span
+                            class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                fill="none">
+                                <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                    stroke-width="1.2" />
+                                <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>Unlocked</span></div>
+                    <div class="paper-info">65 Questions · 100 Marks · 3 Hours</div>
+                    <div class="paper-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div><span class="progress-text">0% Complete</span>
+                    </div>
+                    <div class="paper-actions">
+                        <a href="instructions.html?test=2019" class="btn btn-primary btn-sm">Start Test</a>
+                        <a href="practice.html?test=2019" class="btn btn-glass btn-sm">Practice</a>
+                        <a href="assets/pdfs/PE_2019.pdf" target="_blank" class="btn btn-glass btn-sm">PDF</a>
+                    </div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-year">2018</div>
+                    <div class="paper-meta"><span class="paper-label">GATE PE</span><span
+                            class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                fill="none">
+                                <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                    stroke-width="1.2" />
+                                <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>Unlocked</span></div>
+                    <div class="paper-info">65 Questions · 100 Marks · 3 Hours</div>
+                    <div class="paper-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div><span class="progress-text">0% Complete</span>
+                    </div>
+                    <div class="paper-actions">
+                        <a href="instructions.html?test=2018" class="btn btn-primary btn-sm">Start Test</a>
+                        <a href="practice.html?test=2018" class="btn btn-glass btn-sm">Practice</a>
+                        <a href="assets/pdfs/PE_2018.pdf" target="_blank" class="btn btn-glass btn-sm">PDF</a>
+                    </div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-year">2017</div>
+                    <div class="paper-meta"><span class="paper-label">GATE PE</span><span
+                            class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                fill="none">
+                                <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                    stroke-width="1.2" />
+                                <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>Unlocked</span></div>
+                    <div class="paper-info">65 Questions · 100 Marks · 3 Hours</div>
+                    <div class="paper-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div><span class="progress-text">0% Complete</span>
+                    </div>
+                    <div class="paper-actions">
+                        <a href="instructions.html?test=2017" class="btn btn-primary btn-sm">Start Test</a>
+                        <a href="practice.html?test=2017" class="btn btn-glass btn-sm">Practice</a>
+                        <a href="assets/pdfs/PE_2017.pdf" target="_blank" class="btn btn-glass btn-sm">PDF</a>
+                    </div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-year">2016</div>
+                    <div class="paper-meta"><span class="paper-label">GATE PE</span><span
+                            class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                fill="none">
+                                <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                    stroke-width="1.2" />
+                                <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>Unlocked</span></div>
+                    <div class="paper-info">65 Questions · 100 Marks · 3 Hours</div>
+                    <div class="paper-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div><span class="progress-text">0% Complete</span>
+                    </div>
+                    <div class="paper-actions">
+                        <a href="instructions.html?test=2016" class="btn btn-primary btn-sm">Start Test</a>
+                        <a href="practice.html?test=2016" class="btn btn-glass btn-sm">Practice</a>
+                        <a href="assets/pdfs/PE_2016.pdf" target="_blank" class="btn btn-glass btn-sm">PDF</a>
+                    </div>
+                </div>
+
+                <!-- Custom PDF Upload Card -->
+                <div class="paper-card"
+                    style="border: 2px dashed #334155; background: rgba(30, 41, 59, 0.5); display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; text-align: center; min-height: 250px;"
+                    onclick="document.getElementById('customPdfUpload').click()">
+                    <div style="margin-bottom: 20px;">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <polyline points="17 8 12 3 7 8" stroke-linecap="round" stroke-linejoin="round" />
+                            <line x1="12" y1="3" x2="12" y2="15" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="paper-year" style="font-size: 20px; color: #f8fafc; margin-bottom: 5px;">Upload Custom
+                        PDF</div>
+                    <div class="paper-info" style="color: #94a3b8; font-size: 13px;">Generate 65 Qs Test via AI</div>
+                    <input type="file" id="customPdfUpload" accept=".pdf" style="display: none;"
+                        onchange="handleCustomPdfUpload(event)">
+                </div>
+
+            </div>
+            <div class="papers-footer"><a href="#" class="btn btn-glass">View All PYQ (2016-2025) →</a></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- TEST SERIES SECTION                         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="test-series" id="test-series">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge"><span class="badge-dot"></span><span>Test Series</span></div>
+                <h2 class="section-title">Track Your <span class="text-gradient">Mission Progress</span></h2>
+                <p class="section-subtitle">Full-length and subject-wise test series with detailed performance
+                    analytics.</p>
+            </div>
+
+            <div class="test-progress-cards">
+                <div class="progress-card">
+                    <div class="progress-card-header">
+                        <h3>Full Length</h3><span class="progress-card-badge">Mock Tests</span>
+                    </div>
+                    <div class="progress-card-stats">
+                        <div class="pcs-item"><span class="pcs-label">Free mock tests</span><span class="pcs-value">04 /
+                                <span class="pcs-done">01</span></span></div>
+                        <div class="pcs-item"><span class="pcs-label">Paid mock tests</span><span class="pcs-value">08 /
+                                <span class="pcs-done">03</span></span></div>
+                        <div class="pcs-item pcs-total"><span class="pcs-label">Total mock tests</span><span
+                                class="pcs-value">12 / <span class="pcs-done">04</span></span></div>
+                    </div>
+                    <div class="progress-bar-lg">
+                        <div class="progress-fill-lg" style="width: 33%"><span>33%</span></div>
+                    </div>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-card-header">
+                        <h3>Subject Wise</h3><span class="progress-card-badge progress-card-badge-cyan">Topic
+                            Tests</span>
+                    </div>
+                    <div class="progress-card-stats">
+                        <div class="pcs-item"><span class="pcs-label">Free subject tests</span><span
+                                class="pcs-value">04 / <span class="pcs-done">01</span></span></div>
+                        <div class="pcs-item"><span class="pcs-label">Paid subject tests</span><span
+                                class="pcs-value">08 / <span class="pcs-done">03</span></span></div>
+                        <div class="pcs-item pcs-total"><span class="pcs-label">Total subject tests</span><span
+                                class="pcs-value">12 / <span class="pcs-done">04</span></span></div>
+                    </div>
+                    <div class="progress-bar-lg">
+                        <div class="progress-fill-lg progress-fill-cyan" style="width: 33%"><span>33%</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-list">
+                <div class="test-list-header">
+                    <div class="papers-tabs"><button class="tab-btn active">Full Length</button><button
+                            class="tab-btn">Subject Wise</button></div>
+                    <a href="#" class="btn btn-ghost btn-sm">See Schedule →</a>
+                </div>
+                <div class="test-items">
+                    <div class="test-item">
+                        <div class="test-item-info">
+                            <div class="test-item-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h6a2 2 0 002-2V7a2 2 0 00-2-2h-2"
+                                        stroke="#9DFF00" stroke-width="1.5" stroke-linecap="round" />
+                                    <rect x="7" y="3" width="6" height="3" rx="1" stroke="#9DFF00" stroke-width="1.5" />
+                                </svg></div>
+                            <div>
+                                <h4>Weekly_GA_Test_1</h4>
+                                <p>15 Marks · 10 Questions · 15 minutes</p>
+                            </div>
+                        </div>
+                        <div class="test-item-actions">
+                            <span class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                    fill="none">
+                                    <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                        stroke-width="1.2" />
+                                    <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                        stroke-linecap="round" />
+                                </svg>Unlocked</span>
+                            <button class="btn btn-primary btn-sm">Start Test</button>
+                        </div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-item-info">
+                            <div class="test-item-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h6a2 2 0 002-2V7a2 2 0 00-2-2h-2"
+                                        stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round" />
+                                    <rect x="7" y="3" width="6" height="3" rx="1" stroke="#00E5FF" stroke-width="1.5" />
+                                </svg></div>
+                            <div>
+                                <h4>Weekly_FM_Test_1</h4>
+                                <p>15 Marks · 10 Questions · 15 minutes</p>
+                            </div>
+                        </div>
+                        <div class="test-item-actions">
+                            <span class="paper-status paper-unlocked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                    fill="none">
+                                    <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                        stroke-width="1.2" />
+                                    <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                        stroke-linecap="round" />
+                                </svg>Unlocked</span>
+                            <button class="btn btn-primary btn-sm">Start Test</button>
+                        </div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-item-info">
+                            <div class="test-item-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h6a2 2 0 002-2V7a2 2 0 00-2-2h-2"
+                                        stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round" />
+                                    <rect x="7" y="3" width="6" height="3" rx="1" stroke="#A78BFA" stroke-width="1.5" />
+                                </svg></div>
+                            <div>
+                                <h4>Weekly_RE_Test_1</h4>
+                                <p>15 Marks · 10 Questions · 15 minutes</p>
+                            </div>
+                        </div>
+                        <div class="test-item-actions">
+                            <span class="paper-status paper-locked"><svg width="14" height="14" viewBox="0 0 14 14"
+                                    fill="none">
+                                    <rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor"
+                                        stroke-width="1.2" />
+                                    <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.2"
+                                        stroke-linecap="round" />
+                                </svg>09/05/2025</span>
+                            <button class="btn btn-glass btn-sm" disabled>Locked</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- STATS SECTION                               -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="stats-section" id="stats">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge"><span class="badge-dot"></span><span>Your Stats</span></div>
+                <h2 class="section-title">Mission <span class="text-gradient">Progress Report</span></h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-plus">+</div>
+                    <div class="stat-label">Years of PYQs</div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill" style="width:95%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="1500">0</div>
+                    <div class="stat-plus">+</div>
+                    <div class="stat-label">Questions Solved</div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill stat-bar-cyan" style="width:88%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="20">0</div>
+                    <div class="stat-plus">+</div>
+                    <div class="stat-label">Mock Tests</div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill stat-bar-purple" style="width:82%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="2500">0</div>
+                    <div class="stat-plus">+</div>
+                    <div class="stat-label">Active Aspirants</div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill stat-bar-orange" style="width:92%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-links-panel">
+                <h3>Quick Access</h3>
+                <div class="quick-links-grid">
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                                <path d="M4 19V3h10l4 4v12H4z" stroke="#9DFF00" stroke-width="1.5"
+                                    stroke-linejoin="round" />
+                                <path d="M14 3v4h4" stroke="#9DFF00" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></div><span>Syllabus</span>
+                    </a>
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                                <path d="M4 18l5-5 3 3 6-8" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></div><span>Previous Year Cut Off</span>
+                    </a>
+                    <a href="#" class="quick-link-card">
+                        <div class="ql-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                                <path d="M3 17l4-4 3 3 5-7 4 5" stroke="#A78BFA" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></div><span>Previous Paper Analysis</span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">
+                        <div class="logo-icon"><svg viewBox="0 0 32 32" fill="none">
+                                <rect x="2" y="2" width="28" height="28" rx="8" stroke="url(#logoGrad2)"
+                                    stroke-width="2.5" />
+                                <path d="M10 22V10h6a4 4 0 010 8h-6" stroke="url(#logoGrad2)" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16 18l6 4" stroke="#9DFF00" stroke-width="2.5" stroke-linecap="round" />
+                                <defs>
+                                    <linearGradient id="logoGrad2" x1="0" y1="0" x2="32" y2="32">
+                                        <stop stop-color="#9DFF00" />
+                                        <stop offset="1" stop-color="#00E5FF" />
+                                    </linearGradient>
+                                </defs>
+                            </svg></div>
+                        <span class="logo-text">Gate<span class="logo-accent">Crusher</span></span>
+                    </a>
+                    <p class="footer-desc">The mission control system for GATE Petroleum Engineering aspirants.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4><a href="dashboard.html#past-papers">Past Papers</a><a
+                        href="dashboard.html#test-series">Test Series</a><a href="dashboard.html#features">Practice
+                        Mode</a><a href="forum.html">Forum</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4><a href="#">Syllabus</a><a href="#">Cut-Off Analysis</a><a href="#">Paper
+                        Analysis</a><a href="#">GATE Calculator</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4><a href="#">About</a><a href="#">Pricing</a><a href="#">Contact</a><a
+                        href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 GateCrusher. All rights reserved. Exclusively for Petroleum Engineering.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M18 5a8 8 0 01-2.36.64 4.13 4.13 0 001.81-2.27 8.2 8.2 0 01-2.6 1A4.1 4.1 0 007 7.73 11.64 11.64 0 013.39 3.8a4.1 4.1 0 001.27 5.47A4 4 0 013 8.8v.05a4.1 4.1 0 003.29 4.02 4 4 0 01-1.85.07 4.1 4.1 0 003.83 2.85A8.23 8.23 0 012 17.29a11.6 11.6 0 006.29 1.84c7.55 0 11.68-6.26 11.68-11.68l-.01-.53A8.3 8.3 0 0022 4.59"
+                                stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M16 2H4a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zM7 8v7M7 5v.01M10 15v-4a2 2 0 014 0v4M10 8v7"
+                                stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg></a>
+                    <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M17.6 5.2a2.12 2.12 0 00-1.49-1.5C14.82 3.3 10 3.3 10 3.3s-4.82 0-6.11.4A2.12 2.12 0 002.4 5.2 22.1 22.1 0 002 10a22.1 22.1 0 00.4 4.8 2.12 2.12 0 001.49 1.5c1.29.4 6.11.4 6.11.4s4.82 0 6.11-.4a2.12 2.12 0 001.49-1.5A22.1 22.1 0 0018 10a22.1 22.1 0 00-.4-4.8z"
+                                stroke="currentColor" stroke-width="1.2" />
+                            <path d="M8.25 12.5l4.5-2.5-4.5-2.5v5z" stroke="currentColor" stroke-width="1.2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Use the auth listener to update the page as soon as Firebase finishes loading the user
+        onAuthStateChange((user, isLoggedIn) => {
+            if (isLoggedIn) {
+                // Update navbar and welcome message with real data
+                updateDashboardNav();
+
+                // Check for test submission in localStorage
+                try {
+                    const submissionJson = localStorage.getItem('gateTestSubmission');
+                    if (submissionJson) {
+                        const submission = JSON.parse(submissionJson);
+                        if (submission && submission.testYear) {
+                            const cards = document.querySelectorAll('.paper-card');
+                            cards.forEach(card => {
+                                const yearEl = card.querySelector('.paper-year');
+                                if (yearEl && yearEl.textContent.trim() === submission.testYear) {
+                                    const actionsEl = card.querySelector('.paper-actions');
+                                    if (actionsEl && !actionsEl.querySelector('.btn-response')) {
+                                        // Update progress bar
+                                        const progressFill = card.querySelector('.progress-fill');
+                                        if (progressFill) progressFill.style.width = '100%';
+                                        const progressText = card.querySelector('.progress-text');
+                                        if (progressText) progressText.textContent = 'Completed ✓';
+
+                                        const startBtn = actionsEl.children[0];
+
+                                        // Create new buttons
+                                        const responseBtn = document.createElement('a');
+                                        responseBtn.href = `practice.html?test=${submission.testYear}&mode=review`;
+                                        responseBtn.className = 'btn btn-sm btn-response';
+                                        responseBtn.textContent = 'Response Sheet';
+
+                                        const scoreBtn = document.createElement('a');
+                                        scoreBtn.href = `analytics.html`;
+                                        scoreBtn.className = 'btn btn-sm btn-score';
+                                        scoreBtn.textContent = 'Score Card';
+
+                                        // Insert them at the start
+                                        if (startBtn) {
+                                            actionsEl.insertBefore(responseBtn, startBtn);
+                                            actionsEl.insertBefore(scoreBtn, startBtn);
+                                        } else {
+                                            actionsEl.appendChild(responseBtn);
+                                            actionsEl.appendChild(scoreBtn);
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                    }
+                } catch (e) {
+                    console.error("Error formatting submitted tests", e);
+                }
+
+                // Optional: You can add logic here to load user-specific stats from Firestore later
+                console.log("Dashboard loaded for:", user.displayName);
+            } else {
+                // Not logged in? Boot them to the login page
+                window.location.href = 'login.html';
+            }
+        });
+
+        // ═══ PDF.js Configuration ═══
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        // ═══ Store PDF in IndexedDB for later viewing ═══
+        function storePdfInDB(file) {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open('GateCrusherDB', 3);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('pdfs')) {
+                        db.createObjectStore('pdfs');
+                    }
+                    if (!db.objectStoreNames.contains('pageImages')) {
+                        db.createObjectStore('pageImages');
+                    }
+                };
+                request.onsuccess = (e) => {
+                    const db = e.target.result;
+                    const tx = db.transaction('pdfs', 'readwrite');
+                    tx.objectStore('pdfs').put(file, 'customPdf');
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                };
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        // ═══ Render a single PDF page to canvas at high DPI for OCR ═══
+        async function renderPageToCanvas(page, scale = 2.5) {
+            const viewport = page.getViewport({ scale });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            const ctx = canvas.getContext('2d');
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            return canvas;
+        }
+
+        // ═══ IMAGE-BASED EXTRACTION: Render PDF pages to extract exact questions & options ═══
+        async function extractFromPdf(file, progressCallback) {
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            const totalPages = pdf.numPages;
+
+            const extractedQImages = {}; // qNum -> dataUrl
+            const extractedOptImages = {}; // 'qNum_A' -> dataUrl
+
+            for (let i = 1; i <= totalPages; i++) {
+                progressCallback(`Processing page ${i}/${totalPages}...`, (i / totalPages) * 80, 2);
+                const page = await pdf.getPage(i);
+
+                // Render page to canvas at 2x for crisp display
+                const scale = 2.0;
+                const canvas = await renderPageToCanvas(page, scale);
+                const viewport = page.getViewport({ scale });
+
+                const textContent = await page.getTextContent();
+                let qsOnPage = [];
+                let optsOnPage = []; // Stores Options A/B/C/D positions
+
+                if (textContent.items.length > 20) {
+                    for (const item of textContent.items) {
+                        const text = item.str.trim();
+                        const canvasX = item.transform[4] * scale;
+                        const canvasY = viewport.height - (item.transform[5] * scale);
+
+                        // Detect Question numbers
+                        const match = text.match(/^(?:Q\.?\s*|Question\s*)(\d{1,2})\b/i);
+                        if (match && !text.toLowerCase().includes('carry')) {
+                            const qNum = parseInt(match[1], 10);
+                            if (qNum >= 1 && qNum <= 65) {
+                                qsOnPage.push({ qNum, x: canvasX, y: canvasY });
+                            }
+                        }
+
+                        // Detect Options
+                        const optMatch = text.match(/^\(([A-D])\)$/i);
+                        if (optMatch) {
+                            optsOnPage.push({ opt: optMatch[1].toUpperCase(), x: canvasX, y: canvasY });
+                        }
+                    }
+                } else {
+                    // Fallback to OCR
+                    const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.8));
+                    const { data } = await Tesseract.recognize(blob, 'eng');
+                    for (const line of data.lines) {
+                        const text = line.text.trim();
+                        const match = text.match(/^(?:Q\.?\s*|Question\s*)(\d{1,2})\b/i);
+                        if (match && !text.toLowerCase().includes('carry')) {
+                            const qNum = parseInt(match[1], 10);
+                            if (qNum >= 1 && qNum <= 65) {
+                                qsOnPage.push({ qNum, x: line.bbox.x0, y: line.bbox.y0 });
+                            }
+                        }
+                    }
+                    for (const word of data.words) {
+                        const text = word.text.trim();
+                        const optMatch = text.match(/^\(([A-D])\)$/i);
+                        if (optMatch) {
+                            optsOnPage.push({ opt: optMatch[1].toUpperCase(), x: word.bbox.x0, y: Math.max(0, word.bbox.y0 - 5) });
+                        }
+                    }
+                }
+
+                if (qsOnPage.length > 0) {
+                    progressCallback(`Cropping Options... Page ${i}`, (i / totalPages) * 80, 3);
+                    qsOnPage.sort((a, b) => a.y - b.y);
+
+                    const validQPos = [];
+                    for (const q of qsOnPage) {
+                        if (!validQPos.find(v => v.qNum === q.qNum)) validQPos.push(q);
+                    }
+
+                    for (let idx = 0; idx < validQPos.length; idx++) {
+                        const currentQ = validQPos[idx];
+                        const startY = Math.max(0, currentQ.y - 40);
+
+                        let endY = canvas.height - 50;
+                        if (idx < validQPos.length - 1) {
+                            endY = validQPos[idx + 1].y - 20;
+                        }
+
+                        // Extract options belonging to this specific question block
+                        const qOpts = optsOnPage.filter(o => o.y >= startY + 10 && o.y <= endY - 10);
+                        let qBodyEndY = endY;
+
+                        const hasA = qOpts.find(o => o.opt === 'A');
+                        const hasB = qOpts.find(o => o.opt === 'B');
+                        const hasC = qOpts.find(o => o.opt === 'C');
+                        const hasD = qOpts.find(o => o.opt === 'D');
+
+                        if (hasA && hasB && hasC && hasD) {
+                            const topOptY = Math.min(hasA.y, hasB.y, hasC.y, hasD.y);
+                            qBodyEndY = topOptY - 15;
+
+                            for (let lbl of ['A', 'B', 'C', 'D']) {
+                                const curr = qOpts.find(o => o.opt === lbl);
+
+                                const sameLine = qOpts.filter(o => o !== curr && Math.abs(o.y - curr.y) < 40 && o.x > curr.x);
+                                const rightNeighbor = sameLine.sort((a, b) => a.x - b.x)[0];
+                                const boundX = rightNeighbor ? rightNeighbor.x - 15 : canvas.width - 20;
+
+                                const below = qOpts.filter(o => o.y > curr.y + 20);
+                                const bottomNeighbor = below.sort((a, b) => a.y - b.y)[0];
+                                const boundY = bottomNeighbor ? bottomNeighbor.y - 15 : endY;
+
+                                const ox = Math.max(0, curr.x - 15);
+                                const oy = Math.max(0, curr.y - 25);
+                                const ow = boundX - ox;
+                                const oh = boundY - oy;
+
+                                if (ow > 10 && oh > 10) {
+                                    const cCanvas = document.createElement('canvas');
+                                    cCanvas.width = ow; cCanvas.height = oh;
+                                    const cCtx = cCanvas.getContext('2d');
+                                    cCtx.fillStyle = '#ffffff'; cCtx.fillRect(0, 0, ow, oh);
+                                    cCtx.drawImage(canvas, ox, oy, ow, oh, 0, 0, ow, oh);
+                                    extractedOptImages[`${currentQ.qNum}_${lbl}`] = cCanvas.toDataURL('image/jpeg', 0.85);
+                                }
+                            }
+                        }
+
+                        const cropHeight = qBodyEndY - startY;
+                        if (cropHeight > 20) {
+                            const cCanvas = document.createElement('canvas');
+                            cCanvas.width = canvas.width; cCanvas.height = cropHeight;
+                            const cCtx = cCanvas.getContext('2d');
+                            cCtx.fillStyle = '#ffffff'; cCtx.fillRect(0, 0, canvas.width, cropHeight);
+                            cCtx.drawImage(canvas, 0, startY, canvas.width, cropHeight, 0, 0, canvas.width, cropHeight);
+                            extractedQImages[currentQ.qNum] = cCanvas.toDataURL('image/jpeg', 0.85);
+                        }
+                    }
+                }
+            }
+
+            // Step 3: Store CROPPED images in IndexedDB
+            progressCallback('Saving extracted questions to database...', 90, 4);
+            const dbRequest = indexedDB.open('GateCrusherDB', 3);
+            await new Promise((resolve, reject) => {
+                dbRequest.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('pdfs')) db.createObjectStore('pdfs');
+                    if (!db.objectStoreNames.contains('pageImages')) db.createObjectStore('pageImages');
+                };
+                dbRequest.onsuccess = async (e) => {
+                    const db = e.target.result;
+                    const tx = db.transaction('pageImages', 'readwrite');
+                    const store = tx.objectStore('pageImages');
+                    store.clear();
+
+                    for (const qNum in extractedQImages) {
+                        store.put(extractedQImages[qNum], `qImg_${qNum}`);
+                    }
+                    for (const optKey in extractedOptImages) {
+                        store.put(extractedOptImages[optKey], `qImg_${optKey}`);
+                    }
+                    store.put(totalPages, 'totalPages');
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                };
+                dbRequest.onerror = () => reject(dbRequest.error);
+            });
+
+            // Step 4: Build final test structure
+            progressCallback('Finalizing AI Test Generation...', 95);
+            const customQsTest = {};
+            const customQsPrac = [];
+
+            for (let qNum = 1; qNum <= 65; qNum++) {
+                let section = 'GA', pos = 1.0, neg = 0.33;
+                if (qNum > 10 && qNum <= 35) { section = 'T1'; }
+                else if (qNum > 35) { section = 'T2'; pos = 2.0; neg = 0.67; }
+
+                // Define the question block pointing to the cropped image database key
+                const qObjTest = {
+                    text: `__Q_IMAGE__`,
+                    qNum: qNum,
+                    options: ['A', 'B', 'C', 'D']
+                };
+
+                const qObjPrac = {
+                    id: qNum,
+                    section,
+                    text: `__Q_IMAGE__`,
+                    qNum: qNum,
+                    options: ['A', 'B', 'C', 'D'],
+                    correct: 0,
+                    solution: 'Refer to the answer key.',
+                    pos, neg
+                };
+
+                customQsTest[qNum] = qObjTest;
+                customQsPrac.push(qObjPrac);
+            }
+
+            return { customQsTest, customQsPrac };
+        }
+
+        // ═══ Main upload handler ═══
+        async function handleCustomPdfUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const card = event.target.closest('.paper-card');
+            card.style.minHeight = '300px';
+            card.innerHTML = `
+                <div style="padding: 24px; display: flex; flex-direction: column; gap: 14px; text-align: left; height: 100%; justify-content: center;">
+                    <h3 style="color: #f8fafc; margin: 0; font-size: 16px; display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 24px; height: 24px; border: 2px solid #334155; border-top: 2px solid #10b981; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                        AI Extraction Workflow
+                    </h3>
+                    <div id="step-1" style="color: #64748b; font-size: 14px; display: flex; align-items: center; gap: 10px;"><span style="color:#10b981;">○</span> Reading PDF Source...</div>
+                    <div id="step-2" style="color: #64748b; font-size: 14px; display: flex; align-items: center; gap: 10px;"><span style="color:#10b981;">○</span> Identifying Question Blocks...</div>
+                    <div id="step-3" style="color: #64748b; font-size: 14px; display: flex; align-items: center; gap: 10px;"><span style="color:#10b981;">○</span> Slicing Option Variants...</div>
+                    <div id="step-4" style="color: #64748b; font-size: 14px; display: flex; align-items: center; gap: 10px;"><span style="color:#10b981;">○</span> Finalizing Database...</div>
+                    
+                    <div style="width: 100%; height: 6px; background: #1e293b; border-radius: 3px; overflow: hidden; margin-top: 10px;">
+                        <div id="ocrProgress" style="width: 0%; height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.3s;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                        <span id="ocrStatus" style="color:#94a3b8;">Initializing...</span>
+                        <span id="ocrPercent" style="color:var(--gate-green); font-weight:bold;">0%</span>
+                    </div>
+                </div>
+                <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+            `;
+
+            const updateProgress = (statusText, percent, stepNum = 1) => {
+                const el = document.getElementById('ocrStatus');
+                const bar = document.getElementById('ocrProgress');
+                const pct = document.getElementById('ocrPercent');
+                if (el) el.textContent = statusText;
+                if (bar) bar.style.width = Math.min(percent, 100) + '%';
+                if (pct) pct.textContent = Math.round(percent) + '%';
+
+                // Update Step active states
+                for (let s = 1; s <= 4; s++) {
+                    const st = document.getElementById(`step-${s}`);
+                    if (st) {
+                        if (s < stepNum) {
+                            st.style.color = '#f8fafc';
+                            st.innerHTML = `<span style="color:#10b981;">✓</span> ` + st.textContent.replace('✓', '').trim();
+                        } else if (s === stepNum) {
+                            st.style.color = '#fff';
+                            st.innerHTML = `<span style="color:#10b981; animation: glow 1s infinite alternate;">●</span> ` + st.textContent.replace(/[○✓●]/, '').trim();
+                        }
+                    }
+                }
+            };
+
+            try {
+                // Step 1: Store PDF blob in IndexedDB for the PDF viewer
+                updateProgress('Caching PDF securely...', 5, 1);
+                await storePdfInDB(file);
+
+                // Step 2-3: Image-based extraction (renders pages, detects question pages)
+                const { customQsTest, customQsPrac } = await extractFromPdf(file, updateProgress);
+
+                updateProgress('Done!', 100, 5); // 5 means all complete
+
+
+                // Step 3: Save question data to localStorage
+                updateProgress('Saving test...', 98);
+                localStorage.setItem('customTestQuestions', JSON.stringify(customQsTest));
+                localStorage.setItem('customTestQuestionsPractice', JSON.stringify(customQsPrac));
+                localStorage.setItem('customTestName', file.name.replace('.pdf', ''));
+
+                updateProgress('Done! Redirecting...', 100, 5);
+                const titleEl = document.getElementById('ocrTitle');
+                if (titleEl) titleEl.textContent = '✓ Ready!';
+
+                setTimeout(() => {
+                    window.location.href = 'instructions.html?test=custom';
+                }, 600);
+
+            } catch (err) {
+                console.error('PDF extraction error:', err);
+                card.innerHTML = `
+                    <div style="padding: 24px; text-align: center; color: #ef4444; font-weight: 700;">
+                        ⚠ Extraction Failed<br>
+                        <small style="font-weight: normal; color: #94a3b8; display: block; margin-top: 8px;">${err.message}</small>
+                        <button onclick="location.reload()" style="margin-top: 16px; padding: 8px 20px; background: #334155; color: #f8fafc; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Try Again</button>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GateCrusher — Crush GATE Petroleum Engineering Like a Pro</title>
+    <meta name="description"
+        content="AI-powered test system, full-length PYQs, subject mastery, and competitive test series for GATE Petroleum Engineering — all in one mission dashboard.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- NAVBAR                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <rect x="2" y="2" width="28" height="28" rx="8" stroke="url(#logoGrad)" stroke-width="2.5" />
+                        <path d="M10 22V10h6a4 4 0 010 8h-6" stroke="url(#logoGrad)" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M16 18l6 4" stroke="#9DFF00" stroke-width="2.5" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#9DFF00" />
+                                <stop offset="1" stop-color="#00E5FF" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Gate<span class="logo-accent">Crusher</span></span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="nav-link">Exams</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="login.html" class="btn btn-primary btn-nav-signup">Sign Up</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-ghost" id="loginBtn">Log In</a>
+                <a href="login.html" class="btn btn-primary" id="signupBtn">
+                    Sign Up
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </a>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HERO SECTION                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-effects">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+            <div class="hero-grid"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>Petroleum Engineering — GATE 2026</span>
+                </div>
+                <h1 class="hero-title">
+                    Crush <span class="text-gradient">GATE Petroleum</span>
+                    <span class="text-gradient">Engineering</span>
+                    Like a Pro.
+                </h1>
+                <p class="hero-subtitle">
+                    AI-powered test system, full-length PYQs, subject mastery, and competitive test series — all in one
+                    mission dashboard.
+                </p>
+                <div class="hero-cta">
+                    <a href="login.html" class="btn btn-primary btn-lg" id="heroStartBtn">
+                        <span>Get Started Free</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <a href="#why-gatecrusher" class="btn btn-glass btn-lg" id="learnMoreBtn">
+                        <span>Learn More</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 4v12M5 11l5 5 5-5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="hero-stats-mini">
+                    <div class="mini-stat">
+                        <span class="mini-stat-value" data-target="2500">0</span>+
+                        <span class="mini-stat-label">Active Users</span>
+                    </div>
+                    <div class="mini-stat-divider"></div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-value" data-target="15">0</span>+
+                        <span class="mini-stat-label">Years PYQs</span>
+                    </div>
+                    <div class="mini-stat-divider"></div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-value" data-target="98">0</span>%
+                        <span class="mini-stat-label">Success Rate</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <img src="assets/hero-illustration.png" alt="Futuristic GATE PE workstation" class="hero-image"
+                        loading="eager">
+                    <div class="hero-float-card float-card-1">
+                        <div class="float-icon float-icon-green">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 2v16M2 10h16" stroke="#9DFF00" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="float-label">Score Improved</div>
+                            <div class="float-value">+42%</div>
+                        </div>
+                    </div>
+                    <div class="hero-float-card float-card-2">
+                        <div class="float-icon float-icon-cyan">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 16l4-5 3 3 5-7" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="float-label">Questions Solved</div>
+                            <div class="float-value">1,248</div>
+                        </div>
+                    </div>
+                    <div class="hero-float-card float-card-3">
+                        <div class="float-icon float-icon-purple">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="7" stroke="#A78BFA" stroke-width="2" />
+                                <path d="M10 6v4l3 2" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="float-label">Avg. Time/Q</div>
+                            <div class="float-value">2.4 min</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- WHY GATECRUSHER SECTION                     -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="why-section" id="why-gatecrusher">
+        <div class="container">
+            <div class="why-layout">
+                <!-- Left: Feature Icons Grid -->
+                <div class="why-features-visual">
+                    <div class="why-feature-bubble why-bubble-1" data-aos="fade-up">
+                        <div class="why-bubble-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <span>Full-length Solved PYQs</span>
+                    </div>
+                    <div class="why-feature-bubble why-bubble-2" data-aos="fade-up" data-aos-delay="100">
+                        <div class="why-bubble-icon why-bubble-icon-cyan">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 6h16M4 12h8m-8 6h16" stroke-linecap="round" />
+                                <circle cx="18" cy="12" r="3" />
+                            </svg>
+                        </div>
+                        <span>Subject-Wise Solved PYQs</span>
+                    </div>
+                    <div class="why-feature-bubble why-bubble-3" data-aos="fade-up" data-aos-delay="200">
+                        <div class="why-bubble-icon why-bubble-icon-purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 6v6l4 2M12 2a10 10 0 100 20 10 10 0 000-20z" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <span>Topic-Wise Solved PYQs</span>
+                    </div>
+                    <div class="why-feature-bubble why-bubble-4" data-aos="fade-up" data-aos-delay="150">
+                        <div class="why-bubble-icon why-bubble-icon-orange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <span>Discussion Forum for Doubt Solving</span>
+                    </div>
+                    <div class="why-feature-bubble why-bubble-5" data-aos="fade-up" data-aos-delay="250">
+                        <div class="why-bubble-icon why-bubble-icon-pink">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <span>Only Petroleum Engineering</span>
+                    </div>
+                    <div class="why-feature-bubble why-bubble-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="why-bubble-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M4 7V4a1 1 0 011-1h3M17 3h3a1 1 0 011 1v3M20 17v3a1 1 0 01-1 1h-3M7 21H4a1 1 0 01-1-1v-3M9 12h6m-6 0l2-3m-2 3l2 3"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <span>20+ Years of Previous Papers with Solutions</span>
+                    </div>
+                </div>
+
+                <!-- Right: Text Content -->
+                <div class="why-text-content">
+                    <div class="section-badge">
+                        <span class="badge-dot"></span>
+                        <span>Why Choose Us</span>
+                    </div>
+                    <h2 class="section-title why-title">Why <span class="text-gradient">GateCrusher</span>?</h2>
+                    <p class="why-description">
+                        India's top-rated platform for GATE Petroleum Engineering, trusted by thousands of aspirants. We
+                        provide:
+                    </p>
+                    <ul class="why-list">
+                        <li>
+                            <div class="why-check">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M3 8.5l3 3 7-7" stroke="#9DFF00" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <span>Full-length Solved Previous Year Papers</span>
+                        </li>
+                        <li>
+                            <div class="why-check">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M3 8.5l3 3 7-7" stroke="#9DFF00" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <span>Subject-Wise & Topic-Wise Solved PYQs</span>
+                        </li>
+                        <li>
+                            <div class="why-check">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M3 8.5l3 3 7-7" stroke="#9DFF00" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <span>Relevant Solved PYQs from other departments</span>
+                        </li>
+
+                        <li>
+                            <div class="why-check">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M3 8.5l3 3 7-7" stroke="#9DFF00" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <span>Full-length & Subject-wise Test Series</span>
+                        </li>
+                    </ul>
+                    <a href="login.html" class="btn btn-primary btn-lg why-cta-btn">
+                        Start Preparing Now
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- TESTIMONIALS / STUDENTS SAYING              -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <span class="badge-dot"></span>
+                    <span>Testimonials</span>
+                </div>
+                <h2 class="section-title">What Our <span class="text-gradient">Students Are Saying</span></h2>
+                <p class="section-subtitle">Hear from GATE PE aspirants who crushed their exams using GateCrusher.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up">
+                    <div class="testimonial-stars">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                    </div>
+                    <p class="testimonial-text">"GateCrusher's PYQ collection is unmatched. The subject-wise practice
+                        mode helped me identify my weak areas in Reservoir Engineering. Scored AIR 48 in GATE 2025!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar author-avatar-1">RK</div>
+                        <div>
+                            <div class="author-name">Rahul Kumar</div>
+                            <div class="author-detail">AIR 48 · GATE PE 2025</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card testimonial-card-featured" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-stars">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                    </div>
+                    <p class="testimonial-text">"The test series is exactly like the real GATE exam. The 2-attempt
+                        feature in test mode gave me the confidence to retry and learn from my mistakes. Best platform
+                        for PE aspirants, hands down."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar author-avatar-2">PS</div>
+                        <div>
+                            <div class="author-name">Priya Sharma</div>
+                            <div class="author-detail">AIR 112 · GATE PE 2025</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-stars">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="#FFB800">
+                            <path d="M8 1l2.2 4.5L15 6.3l-3.5 3.4.8 4.8L8 12.2 3.7 14.5l.8-4.8L1 6.3l4.8-.8L8 1z" />
+                        </svg>
+                    </div>
+                    <p class="testimonial-text">"The community forum is incredibly active. Got my Drilling Engineering
+                        doubts cleared within hours. The GATE calculator practice was a game-changer in my final prep."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar author-avatar-3">AV</div>
+                        <div>
+                            <div class="author-name">Ankit Verma</div>
+                            <div class="author-detail">AIR 87 · GATE PE 2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PRICING SECTION                             -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <span class="badge-dot"></span>
+                    <span>Pricing</span>
+                </div>
+                <h2 class="section-title">Simple, <span class="text-gradient">Transparent Pricing</span></h2>
+                <p class="section-subtitle">One simple plan to unlock your full potential in GATE Petroleum Engineering.
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card pricing-card-popular" data-aos="fade-up">
+                    <div class="pricing-popular-badge">Complete Access</div>
+                    <div class="pricing-card-header">
+                        <h3>Full Mission Pass</h3>
+                        <div class="pricing-price">
+                            <span class="price-amount">₹299</span>
+                            <span class="price-period">/ year</span>
+                        </div>
+                    </div>
+                    <p class="pricing-desc">Everything you need to stay ahead of the curve and crush the exam.</p>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8.5l3 3 7-7" stroke="#9DFF00" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>15+ Years of Solved PYQs (2010–2025)</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8.5l3 3 7-7" stroke="#9DFF00" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>Full-Length & Sectional Mock Tests</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8.5l3 3 7-7" stroke="#9DFF00" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>Unlimited Attempts per Test</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8.5l3 3 7-7" stroke="#9DFF00" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>Advanced GATE Calculator Practice</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8.5l3 3 7-7" stroke="#9DFF00" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>Deep Paper & Cut-Off Analytics</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8.5l3 3 7-7" stroke="#9DFF00" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>Premium Community Forum Access</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8.5l3 3 7-7" stroke="#9DFF00" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>24/7 Priority Expert Support</span>
+                        </li>
+                    </ul>
+                    <a href="login.html" class="btn btn-primary btn-lg pricing-btn">Get Started Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- CTA SECTION                                 -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-bg-effects">
+                    <div class="cta-orb cta-orb-1"></div>
+                    <div class="cta-orb cta-orb-2"></div>
+                </div>
+                <div class="cta-content">
+                    <h2>Ready to Crush GATE PE?</h2>
+                    <p>Join thousands of petroleum engineering aspirants already preparing smarter.</p>
+                    <div class="cta-actions">
+                        <a href="login.html" class="btn btn-primary btn-lg">
+                            Sign Up Free
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 32 32" fill="none">
+                                <rect x="2" y="2" width="28" height="28" rx="8" stroke="url(#logoGrad2)"
+                                    stroke-width="2.5" />
+                                <path d="M10 22V10h6a4 4 0 010 8h-6" stroke="url(#logoGrad2)" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16 18l6 4" stroke="#9DFF00" stroke-width="2.5" stroke-linecap="round" />
+                                <defs>
+                                    <linearGradient id="logoGrad2" x1="0" y1="0" x2="32" y2="32">
+                                        <stop stop-color="#9DFF00" />
+                                        <stop offset="1" stop-color="#00E5FF" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span class="logo-text">Gate<span class="logo-accent">Crusher</span></span>
+                    </a>
+                    <p class="footer-desc">The mission control system for GATE Petroleum Engineering aspirants. Built
+                        with precision. Powered by ambition.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <a href="#">Past Papers</a>
+                    <a href="#">Test Series</a>
+                    <a href="#">Practice Mode</a>
+                    <a href="forum.html">Forum</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <a href="#">Syllabus</a>
+                    <a href="#">Cut-Off Analysis</a>
+                    <a href="#">Paper Analysis</a>
+                    <a href="#">GATE Calculator</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 GateCrusher. All rights reserved. Exclusively for Petroleum Engineering.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M18 5a8 8 0 01-2.36.64 4.13 4.13 0 001.81-2.27 8.2 8.2 0 01-2.6 1A4.1 4.1 0 007 7.73 11.64 11.64 0 013.39 3.8a4.1 4.1 0 001.27 5.47A4 4 0 013 8.8v.05a4.1 4.1 0 003.29 4.02 4 4 0 01-1.85.07 4.1 4.1 0 003.83 2.85A8.23 8.23 0 012 17.29a11.6 11.6 0 006.29 1.84c7.55 0 11.68-6.26 11.68-11.68l-.01-.53A8.3 8.3 0 0022 4.59"
+                                stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M16 2H4a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zM7 8v7M7 5v.01M10 15v-4a2 2 0 014 0v4M10 8v7"
+                                stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg></a>
+                    <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M17.6 5.2a2.12 2.12 0 00-1.49-1.5C14.82 3.3 10 3.3 10 3.3s-4.82 0-6.11.4A2.12 2.12 0 002.4 5.2 22.1 22.1 0 002 10a22.1 22.1 0 00.4 4.8 2.12 2.12 0 001.49 1.5c1.29.4 6.11.4 6.11.4s4.82 0 6.11-.4a2.12 2.12 0 001.49-1.5A22.1 22.1 0 0018 10a22.1 22.1 0 00-.4-4.8z"
+                                stroke="currentColor" stroke-width="1.2" />
+                            <path d="M8.25 12.5l4.5-2.5-4.5-2.5v5z" stroke="currentColor" stroke-width="1.2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Check auth state to update nav (Dashboard vs Login)
+        onAuthStateChange((user, isLoggedIn) => {
+            if (isLoggedIn) {
+                updateNavForAuth();
+            }
+        });
+    </script>
+</body>
+
+</html>

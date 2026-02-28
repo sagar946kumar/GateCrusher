@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Session — GateCrusher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --prac-bg: #f8fafc;
+            --prac-header-bg: #e2e8f0;
+            --prac-border: #cbd5e1;
+            --prac-green: #27ae60;
+            --prac-red: #e74c3c;
+            --prac-blue: #3498db;
+            --prac-dark: #334155;
+            --prac-accent: #065f46;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #fff;
+            color: #1e293b;
+        }
+
+        .prac-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            height: 100vh;
+        }
+
+        /* --- Left Side: Single Question View --- */
+        .prac-main {
+            overflow-y: auto;
+            padding: 30px 50px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prac-year-banner {
+            background: var(--prac-header-bg);
+            padding: 10px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            color: var(--prac-dark);
+        }
+
+        .question-block {
+            position: relative;
+            flex: 1;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .q-identity {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .q-meta-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .marks-tag {
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid #e2e8f0;
+        }
+
+        .marks-pos {
+            color: var(--prac-green);
+        }
+
+        .marks-neg {
+            color: var(--prac-red);
+        }
+
+        .bookmark-icon {
+            color: var(--prac-accent);
+            cursor: pointer;
+        }
+
+        .question-text {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            white-space: pre-wrap;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .pdf-question-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto 20px auto;
+        }
+
+        .pdf-page-label {
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* --- Navigation Buttons --- */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn-nav {
+            padding: 10px 28px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        .btn-nav:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-nav.primary {
+            background: var(--prac-accent);
+            color: white;
+            border-color: var(--prac-accent);
+        }
+
+        .btn-nav.primary:hover {
+            background: #064e3b;
+        }
+
+        .nav-counter {
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        .option-item:last-child {
+            border-bottom: none;
+        }
+
+        .option-item:hover {
+            background: #f1f5f9;
+        }
+
+        .option-radio {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #cbd5e1;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .option-item.selected .option-radio {
+            border-color: var(--prac-accent);
+        }
+
+        .option-item.selected .option-radio::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: var(--prac-accent);
+            border-radius: 50%;
+        }
+
+        /* Feedback States */
+        .option-item.correct {
+            background: #ecfdf5 !important;
+            border-color: var(--prac-green) !important;
+        }
+
+        .option-item.wrong {
+            background: #fef2f2 !important;
+            border-color: var(--prac-red) !important;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-prac {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-solution {
+            background: white;
+            border: 1px solid #10b981;
+            color: #10b981;
+        }
+
+        .btn-solution:hover {
+            background: #f0fdf4;
+        }
+
+        .btn-discussion {
+            background: #064e3b;
+            border: none;
+            color: white;
+        }
+
+        .btn-discussion:hover {
+            background: #065f46;
+        }
+
+        .report-icon {
+            margin-left: auto;
+            color: var(--prac-red);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .solution-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fcfcfc;
+            border-top: 1px solid #f1f5f9;
+            display: none;
+        }
+
+        .sol-title {
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* --- Right Side: Sidebar --- */
+        .prac-sidebar {
+            background: #fcfcfc;
+            border-left: 1px solid #e2e8f0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-label {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #64748b;
+        }
+
+        .sections-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: #e2e8f0;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .section-item {
+            background: #f1f5f9;
+            padding: 12px 15px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .section-item.active {
+            background: #d1d9e2;
+        }
+
+        .q-grid-container {
+            padding: 15px 0;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .grid-num {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e2e8f0;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .grid-num:hover {
+            background: #cbd5e1;
+        }
+
+        .tool-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tool-btn {
+            padding: 8px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mode-selector {
+            margin-top: 30px;
+        }
+
+        .mode-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 40px;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* --- Calculator & Modal Styles --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 900px;
+            max-height: 85vh;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 12px 25px;
+            background: var(--prac-accent);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 25px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .calc-modal {
+            width: 440px;
+            background: #ccc;
+            border: 2px solid #555;
+            padding: 5px;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .calc-display-group {
+            background: white;
+            padding: 10px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+
+        .calc-secondary {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 2px;
+            height: 16px;
+            overflow: hidden;
+        }
+
+        .marks-tag {
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .review-mode-info {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .rm-incorrect {
+            color: #d9534f;
+        }
+
+        .rm-correct {
+            color: #5cb85c;
+        }
+
+        .rm-unattempted {
+            color: #a9a9a9;
+        }
+
+        .rm-label {
+            width: 130px;
+            display: inline-block;
+            color: #333;
+        }
+
+        .nat-prac-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        .calc-main {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 4px;
+        }
+
+        .calc-btn {
+            background: #eee;
+            border: 1px solid #bbb;
+            padding: 8px 0;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .calc-btn:hover {
+            background: #ddd;
+        }
+
+        .calc-btn-op {
+            background: #fee;
+            border-color: #fcc;
+        }
+
+        .calc-btn-eq {
+            background: #4caf50;
+            color: white;
+            grid-row: span 2;
+            border: none;
+        }
+
+        .calc-btn-clr {
+            background: #f44336;
+            color: white;
+            border: none;
+        }
+
+        .qp-item {
+            border-bottom: 2px solid #f1f5f9;
+            padding: 25px 0;
+        }
+
+        .qp-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .qp-marks {
+            color: #1e293b;
+            font-weight: 800;
+        }
+
+        .qp-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #334155;
+            white-space: pre-wrap;
+        }
+
+        .view-toggle-btns {
+            display: flex;
+            gap: 10px;
+            margin-right: 20px;
+        }
+
+        .btn-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-toggle.active {
+            background: white;
+            color: var(--prac-accent);
+        }
+
+        #pdfViewer {
+            width: 100%;
+            height: 70vh;
+            border: none;
+            display: none;
+        }
+
+        .pdf-question-image {
+            width: 100%;
+            max-height: 60vh;
+            object-fit: contain;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fff;
+            margin: 8px 0;
+        }
+
+        .pdf-page-label {
+            font-size: 11px;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: 4px;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body>
+
+    <div class="prac-wrapper">
+        <!-- Main Content (Scrollable Questions) -->
+        <main class="prac-main" id="questionsList">
+            <div class="prac-year-banner" id="yearTitle">2025</div>
+
+            <!-- Questions will be injected here -->
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="prac-sidebar">
+            <div class="sidebar-label">Sections</div>
+            <div class="sections-list" id="sectionsContainer">
+                <div class="section-item active" data-sec="GA">General Aptitude</div>
+                <div class="q-grid-container" id="grid-GA"></div>
+
+                <div class="section-item" data-sec="T1">Tech 1M</div>
+                <div class="q-grid-container" id="grid-T1" style="display:none"></div>
+
+                <div class="section-item" data-sec="T2">Tech 2M</div>
+                <div class="q-grid-container" id="grid-T2" style="display:none"></div>
+            </div>
+
+            <div class="tool-btns">
+                <button class="tool-btn" onclick="openQuestionPaper()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    Question Paper
+                </button>
+                <button class="tool-btn" onclick="openCalculator()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                        <line x1="8" y1="6" x2="16" y2="6"></line>
+                    </svg>
+                    Calculator
+                </button>
+            </div>
+
+            <div class="mode-selector">
+                <div class="sidebar-label">Mode</div>
+                <label class="mode-option">
+                    <input type="radio" name="mode" value="full" checked> Full Mode
+                </label>
+                <label class="mode-option">
+                    <input type="radio" name="mode" value="test"> Test Mode
+                </label>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Question Paper Modal -->
+    <div class="modal-overlay" id="qpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div style="font-weight:700; font-size:16px">Question Paper — <span id="modalSecTitle">General
+                        Aptitude</span></div>
+                <div style="display: flex; align-items: center;">
+                    <div class="view-toggle-btns" style="display: none;">
+                        <button class="btn-toggle active" id="btnListView" onclick="toggleQPView('list')">List
+                            View</button>
+                        <button class="btn-toggle" id="btnPdfView" onclick="toggleQPView('pdf')">PDF View</button>
+                    </div>
+                    <span class="modal-close" onclick="closeModal('qpModal')">&times;</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="qpList"></div>
+                <iframe id="pdfViewer" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculator Modal -->
+    <div class="modal-overlay" id="calcModal">
+        <div class="calc-modal">
+            <div class="modal-header" style="background:#4285f4; cursor: move;">
+                <div style="font-size:14px; font-weight:700">Scientific Calculator</div>
+                <span class="modal-close" onclick="closeModal('calcModal')">&times;</span>
+            </div>
+            <div class="calc-display-group">
+                <div class="calc-secondary" id="calcHistory"></div>
+                <div class="calc-main" id="calcResult">0</div>
+            </div>
+            <div class="calc-grid">
+                <button class="calc-btn">mod</button>
+                <button class="calc-btn">sinh</button>
+                <button class="calc-btn">cosh</button>
+                <button class="calc-btn">tanh</button>
+                <button class="calc-btn">(</button>
+                <button class="calc-btn">)</button>
+                <button class="calc-btn calc-btn-clr" onclick="calcClear()">C</button>
+                <button class="calc-btn calc-btn-op" onclick="calcAction('back')">←</button>
+
+                <button class="calc-btn">π</button>
+                <button class="calc-btn">sin</button>
+                <button class="calc-btn">cos</button>
+                <button class="calc-btn">tan</button>
+                <button class="calc-btn" onclick="calcIn('7')">7</button>
+                <button class="calc-btn" onclick="calcIn('8')">8</button>
+                <button class="calc-btn" onclick="calcIn('9')">9</button>
+                <button class="calc-btn calculate-op" onclick="calcIn('/')">/</button>
+
+                <button class="calc-btn">e</button>
+                <button class="calc-btn">ln</button>
+                <button class="calc-btn">log</button>
+                <button class="calc-btn">Exp</button>
+                <button class="calc-btn" onclick="calcIn('4')">4</button>
+                <button class="calc-btn" onclick="calcIn('5')">5</button>
+                <button class="calc-btn" onclick="calcIn('6')">6</button>
+                <button class="calc-btn" onclick="calcIn('*')">*</button>
+
+                <button class="calc-btn">x²</button>
+                <button class="calc-btn">x³</button>
+                <button class="calc-btn">xʸ</button>
+                <button class="calc-btn">√x</button>
+                <button class="calc-btn" onclick="calcIn('1')">1</button>
+                <button class="calc-btn" onclick="calcIn('2')">2</button>
+                <button class="calc-btn" onclick="calcIn('3')">3</button>
+                <button class="calc-btn" onclick="calcIn('-')">-</button>
+
+                <button class="calc-btn">|x|</button>
+                <button class="calc-btn">1/x</button>
+                <button class="calc-btn">10ˣ</button>
+                <button class="calc-btn">n!</button>
+                <button class="calc-btn" onclick="calcIn('0')">0</button>
+                <button class="calc-btn" onclick="calcIn('.')">.</button>
+                <button class="calc-btn calc-btn-eq" onclick="calcSolve()">=</button>
+                <button class="calc-btn" onclick="calcIn('+')">+</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Questions ---
+        const transcribedQuestions = [
+            // --- General Aptitude (GA) ---
+            { id: 1, section: 'GA', text: "Fish : Shoal :: Lion : _________\n\nSelect the correct option to complete the analogy.", options: ["Pride", "Pack", "Herd", "Flock"], correct: 0, solution: "A group of fish is a shoal, a group of lions is a pride.", pos: 1.0, neg: 0.33 },
+            { id: 2, section: 'GA', text: "Identify the grammatically correct sentence :", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Self-explanatory based on English grammar rules.", pos: 1.0, neg: 0.33 },
+            { id: 3, section: 'GA', text: "Two cars, P and Q, start from a point X in India at 10 AM. Car P travels North with a speed of 25 km/h and car Q travels East with a speed of 30 km/h. Car P travels continuously but car Q stops for some time after travelling for one hour. If both the cars are at the same distance from X at 11:30 AM, for how long (in minutes) did car Q stop ?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Distance of P at 11:30 AM (1.5 hrs) = 25 * 1.5 = 37.5 km. Q travels 30 km in 1 hr. Total distance of Q must be 37.5 km. Remaining distance = 7.5 km. Time needed = 7.5 / 30 = 0.25 hr = 15 mins. Stop time = 90 - 60 - 15 = 15 minutes.", pos: 1.0, neg: 0.33 },
+            { id: 4, section: 'GA', text: "The ceiling function of a real number x, denoted by ceil(x), is defined as the smallest integer that is greater than or equal to x. Similarly, the floor function, denoted by floor(x), is defined as the largest integer that is smaller than or equal to x. Which one of the following statements is NOT correct for all possible values of x ?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Check properties of floor and ceiling functions to find the incorrect statement.", pos: 1.0, neg: 0.33 },
+            { id: 5, section: 'GA', text: "P and Q play chess frequently against each other. Of these matches, P has won 80% of the matches, drawn 15% of the matches and lost 5% of the matches. If they play 3 more matches, what is the probability of P winning exactly 2 of these 3 matches ?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Use binomial probability. P(win exactly 2) = 3C2 * (0.8)^2 * (0.2)^1.", pos: 1.0, neg: 0.33 },
+            { id: 6, section: 'GA', text: "Identify the option that has the most appropriate sequence such that a coherent paragraph is formed :\n\nP. At once, without thinking much, people rushed towards the city in hordes with the sole aim of grabbing as much gold as they could.\nQ. However, little did they realize about the impending hardships they would have to face on their way to the city: miles of mud, unfriendly forests, hungry beasts and inimical local lords - all of which would reduce their chances of getting gold to almost zero.\nR. All of them thought that easily they could lay their hands on gold and become wealthy overnight.\nS. About a hundred years ago, the news that gold had been discovered in Kolar spread like wildfire and the whole State was in raptures.", options: ["S-P-R-Q", "S-R-P-Q", "P-S-R-Q", "P-R-S-Q"], correct: 0, solution: "S introduces the topic, P describes the immediate reaction, R provides the reasoning for the reaction, and Q introduces the overlooked reality.", pos: 2.0, neg: 0.67 },
+            { id: 7, section: 'GA', text: "If HIDE and CAGE are coded as 19-23-7-11 and 5-2-17-11 respectively, then what is the code for HIGH ?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Analyze the letter-to-number mapping to determine the pattern and apply it to HIGH.", pos: 1.0, neg: 0.67 },
+            { id: 8, section: 'GA', text: "The given figure is reflected about the horizontal dashed line and then rotated clockwise by 90° about an axis perpendicular to the plane of the figure.\n\nWhich one of the following options correctly shows the resultant figure ?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Perform the transformations on the given shapes step-by-step.", pos: 2.0, neg: 0.67 },
+            { id: 9, section: 'GA', text: "Which one of the following options has the correct sequence of objects arranged in the increasing number of mirror lines (lines of symmetry) ?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Evaluate the number of lines of symmetry for each geometrical figure.", pos: 2.0, neg: 0.67 },
+            { id: 10, section: 'GA', text: "A final year student appears for placement interview in two companies, S and T. Based on her interview performance, she estimates the probability of receiving job offers from companies S and T to be 0.8 and 0.6, respectively. Let p be the probability that she receives job offers from both the companies. Select the most appropriate option.", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "p = P(S ∩ T). Since 0.8 + 0.6 - p <= 1, p >= 0.4. Also, p <= min(0.8, 0.6) = 0.6. Hence 0.4 <= p <= 0.6.", pos: 2.0, neg: 0.67 },
+
+            // --- Tech 1M (T1) ---
+            { id: 11, section: 'T1', text: "Four fair coins are tossed simultaneously. The probability that at least one tail turns up is", options: ["1/16", "15/16", "7/8", "1/2"], correct: 1, solution: "P(at least one tail) = 1 - P(no tails) = 1 - (1/2)^4 = 1 - 1/16 = 15/16.", pos: 1.0, neg: 0.33 },
+            { id: 12, section: 'T1', text: "Let λ = 2i - j + k and B = i + j, where i, j, and k are unit vectors. The projection of B on λ is", options: ["sqrt(6)/2", "3/sqrt(6)", "sqrt(2)/3", "2/sqrt(3)"], correct: 0, solution: "Projection = (B.λ)/|λ|. B.λ = (2*1 - 1*1 + 0*1) = 1. |λ| = sqrt(2^2 + (-1)^2 + 1^2) = sqrt(6). Proj = 1/sqrt(6).", pos: 1.0, neg: 0.33 },
+            { id: 13, section: 'T1', text: "The value of lim (x -> pi/2) (cos x / (x - pi/2)) is", options: ["0", "1", "-1", "undefined"], correct: 2, solution: "Using L'Hopital's rule, derivative of top is -sin(x) and bottom is 1. Evaluated at pi/2, -sin(pi/2) = -1.", pos: 1.0, neg: 0.33 },
+            { id: 14, section: 'T1', text: "Which ONE of the following CANNOT be obtained from pressure transient analysis in well testing?", options: ["Permeability", "Skin factor", "Drainage area", "Porosity"], correct: 3, solution: "Pressure transient analysis provides permeability, skin factor, and drainage area. Porosity is typically obtained from logs or cores.", pos: 1.0, neg: 0.33 },
+            { id: 15, section: 'T1', text: "The primary objective of the electrostatic grid in electrostatic heater-treater used in crude oil processing is to", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "The primary objective is to promote coalescence of water droplets to remove water.", pos: 1.0, neg: 0.33 },
+            { id: 16, section: 'T1', text: "The maximum Polished Rod Load (PRL) in the operation of the sucker rod pump is observed near the", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "The maximum Polished Rod Load (PRL) is typically observed at the beginning of the upstroke due to fluid acceleration and static load.", pos: 1.0, neg: 0.33 },
+            { id: 17, section: 'T1', text: "Four curves designated as I, II, III, and IV are shown in the figure. Pb is the bubble point pressure of a crude oil at the given temperature.\n\nWhich ONE of the following options correctly depicts the solubility of asphaltene (qa) in the crude oil with pressure (P) at a given temperature?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Solubility typically reaches a minimum at bubble point pressure. Analyze the curves accordingly.", pos: 1.0, neg: 0.33 },
+            { id: 18, section: 'T1', text: "C1, C2, and C3 are the Dietz shape factors of three reservoirs with circular, square, and rectangular shape of drainage area, respectively. The well is located at the geometric center of the reservoir.\n\nWhich ONE of the following options is CORRECT about the shape factors?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Dietz shape factor for circular is 31.62, square is 30.88. The factor decreases for rectangular shapes.", pos: 1.0, neg: 0.33 },
+            { id: 19, section: 'T1', text: "Four curves designated as I, II, III, and IV are shown in the figure. qa is the bottomhole oil flow rate, qs is the surface oil flow rate, and Bo is the oil formation volume factor.\n\nWhich ONE of the following curves depicts the minimum wellbore storage effect?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Minimum wellbore storage means the bottomhole flow rate reaches surface flow rate quicker.", pos: 1.0, neg: 0.33 },
+            { id: 20, section: 'T1', text: "Match the entries in GROUP I with the entries in GROUP II.\n\nGROUP I:\n(P) Liquid hold-up\n(Q) Liquid carryover\n(R) Gas blowby\n(S) Gas dehydration\n\nGROUP II:\n(I) Water removal\n(II) Free gas escaping with liquid phase\n(III) Free liquid escaping with gas phase\n(IV) Fraction of pipe volume occupied by liquid", options: ["P-IV, Q-III, R-II, S-I", "P-I, Q-II, R-III, S-IV", "P-IV, Q-II, R-III, S-I", "P-III, Q-IV, R-I, S-II"], correct: 0, solution: "Liquid hold-up is the volume fraction. Liquid carryover is liquid in gas. Gas blowby is gas in liquid. Dehydration is water removal.", pos: 1.0, neg: 0.33 },
+            { id: 21, section: 'T1', text: "Which ONE of the following rocks shows the highest reading in the natural gamma ray log ?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Shale typically shows the highest reading due to radioactive elements like potassium, thorium, and uranium.", pos: 1.0, neg: 0.33 },
+            { id: 22, section: 'T1', text: "Crude oil denser than pure water has the API gravity", options: ["less than 10°", "between 10° and 20°", "between 20° and 60°", "more than 60°"], correct: 0, solution: "API gravity = (141.5 / Specific Gravity) - 131.5. Pure water has SG = 1, giving an API gravity of 10°. If crude oil is denser than pure water, its SG is greater than 1, so the API gravity must be less than 10°.", pos: 1.0, neg: 0.33 },
+            { id: 23, section: 'T1', text: "Which ONE of the following options is CORRECT in relation to the standard drill pipe?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Relates to standard lengths, grades, or upset types of drill pipes.", pos: 1.0, neg: 0.33 },
+            { id: 24, section: 'T1', text: "Four different multilateral well patterns (Forked, Branched, Dual opening and Splayed) are shown in the figure.\n\nWhich ONE of the following options correctly identifies the multilateral well patterns?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Identify specific visual characteristics of each multilateral geometry.", pos: 1.0, neg: 0.33 },
+            { id: 25, section: 'T1', text: "For a hydrocarbon reservoir, the following parameters are used in the general material balance equation (MBE).\n\nN = Initial (original) oil in place, stb\nG = Initial volume of gas cap, scf\nm = Ratio of initial volume of gas cap to volume of oil initial in place, rb/rb\nSwi = Initial water saturation\nSoi = Initial oil saturation\nBoi = Initial oil formation volume factor, rb/stb\nBgi = Initial gas formation volume factor, rb/scf\n\nThe total pore volume (in rb) of the reservoir is", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Pore Volume can be calculated as [N*Boi + G*Bgi] / (1 - Swi). Express G in terms of m and substitute.", pos: 1.0, neg: 0.33 },
+            { id: 26, section: 'T1', text: "Which of the following statement(s) is/are CORRECT ?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Multiple select question evaluation.", pos: 1.0, neg: 0.00 },
+            { id: 27, section: 'T1', text: "Which of the following statement(s) is/are CORRECT about the chemicals used for the processing of sour crude oil and natural gas?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Common chemicals include alkanolamines to remove H2S and CO2.", pos: 1.0, neg: 0.00 },
+            { id: 28, section: 'T1', text: "Consider the following diffusivity equation for the radial flow of a fluid in an infinite and homogeneous reservoir.\n(1/r)*(d/dr)(r*(dP/dr)) = (1/eta)*(dP/dt)\nwhere, P denotes pressure, r is the radial distance from the centre of the wellbore, t denotes time, and, eta is the diffusivity constant. The initial pressure of the reservoir is Pi.\n\nThe condition(s) used in the derivation of analytical solution of the above equation for pressure transient analysis in an infinite acting reservoir is/are:", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Conditions include constant terminal rate, infinite radius limit, and uniform initial pressure.", pos: 1.0, neg: 0.00 },
+            { id: 29, section: 'T1', text: "Which of the following offshore drilling platform(s) has/have legs on the seabed?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Jack-ups and compliant towers have structures resting directly on the seabed.", pos: 1.0, neg: 0.00 },
+            { id: 30, section: 'T1', text: "Which of the following statement(s) is/are CORRECT about polymer flooding?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Analyze mechanisms of polymer flooding.", pos: 1.0, neg: 0.00 },
+            { id: 31, section: 'T1', text: "The hoisting system of a drilling rig contains seven ideal sheaves with hook load of 3.0 x 10^5 kg.\n\nThe static derrick load is _________ x 10^5 kg (rounded off to one decimal place).", type: 'nat', correctAns: "3.8", solution: "Calculation involves hook load and fast/dead line loads.", pos: 1.0, neg: 0.00 },
+            { id: 32, section: 'T1', text: "The product of the roots of the equation x^4 + 1 = 0 is _______ (answer in integer).", type: 'nat', correctAns: "1", solution: "For a polynomial x^n + ... + a_0 = 0, product of roots is (-1)^n * a_0 = (-1)^4 * 1 = 1.", pos: 1.0, neg: 0.00 },
+            { id: 33, section: 'T1', text: "Reservoir Quality Index (RQI) based on Kozeny-Carman equation as a function (f) of permeability (k in mD) and porosity (φ in fraction) is given by\n\nRQI = Cf(k, φ)\n\nwhere, C is a constant with a value of 0.0314.\n\nIf a carbonate reservoir has the permeability of 152 mD and the porosity of 0.18, then the RQI is __________ μm (rounded off to two decimal places).", type: 'nat', correctAns: "0.91", solution: "RQI = 0.0314 * sqrt(k / φ). RQI = 0.0314 * sqrt(152/0.18) = 0.91.", pos: 1.0, neg: 0.00 },
+            { id: 34, section: 'T1', text: "The ratio of number of production to injection wells for a regular Seven-Spot pattern is ________ (rounded off to one decimal place).", type: 'nat', correctAns: "2", solution: "A 7-spot has 2 producers per injector.", pos: 1.0, neg: 0.00 },
+            { id: 35, section: 'T1', text: "Natural gas is produced at a flow rate of 2 MMscf / day at the wellhead having temperature and pressure of 560° R and 200 psi, respectively. The apparent molecular weight and the compressibility factor (z) of the gas are estimated to be 20 g / g-mole and 0.8, respectively, at wellhead conditions.\n\nThe gas formation volume factor (Bg) at the wellhead condition is ________ x 10^-2 ft^3/scf (rounded off to one decimal place).", type: 'nat', correctAns: "7.1", solution: "Bg = 0.02827 * z * T / P. Calculate required values.", pos: 1.0, neg: 0.00 },
+
+            // --- Tech 2M (T2) ---
+            { id: 36, section: 'T2', text: "If dy/dx + y = x, and y(0) = 0, then the value of y(1) is", options: ["Option A", "Option B", "Option C", "Option D"], correct: 1, solution: "Standard linear differential equation.", pos: 2.0, neg: 0.67 },
+            { id: 37, section: 'T2', text: "Let f(x) = ln x. The first derivative f'(x) is to be calculated at x = 1 using numerical differentiation. f'(1) is calculated using first order forward difference (f'_{FD}), first order backward difference (f'_{BD}), and second order central difference (f'_{CD}), using interval width h = 0.1.\n\nThe CORRECT order of the values of f'_{FD}, f'_{BD}, and f'_{CD} is", options: ["Option A", "Option B", "Option C", "Option D"], correct: 1, solution: "Calculate derivatives.", pos: 2.0, neg: 0.67 },
+            { id: 38, section: 'T2', text: "Three different pressure profiles are shown in the figure. CSD is Casing Setting Depth.\n\nMatch the entries in GROUP I with the entries in GROUP II.\n\nGROUP I:\n(P) Profile 1\n(Q) Profile 2\n(R) Profile 3\n\nGROUP II:\n(I) Reduced wellbore integrity due to weak formation\n(II) Reduced wellbore integrity due to weak casing\n(III) Full wellbore integrity", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Match profiles.", pos: 2.0, neg: 0.67 },
+            { id: 39, section: 'T2', text: "Match the well logging methods in GROUP I with their corresponding measured parameters in GROUP II.\n\nGROUP I:\n(P) Neutron log\n(Q) Density log\n(R) Microspherically Focused Log (MSFL)\n(S) Sonic log\n\nGROUP II:\n(I) Resistivity in the flushed/invaded zone\n(II) Hydrogen ion concentration in the formation\n(III) Interval transit time of a compressional wave\n(IV) Electron density of the formation", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "P-II, Q-IV, R-I, S-III", pos: 2.0, neg: 0.67 },
+            { id: 40, section: 'T2', text: "A drilling fluid with time-dependent rheology is used for the rotary drilling of a reservoir. The following equation describes the dependence of shear stress (τ) on shear rate (γ̇).\n\nτ + (μ_0/α)*(dτ/dt) = μ_0*γ̇\n\nwhere, μ_0 and α are constants.\n\nIf the rotation of the drill pipe is stopped at time t = 0, then the relaxation behavior of the fluid stress with time is", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Solve the differential equation.", pos: 2.0, neg: 0.67 },
+            { id: 41, section: 'T2', text: "Classification of kerogen is based on the relative amount of Carbon (C), Hydrogen (H) and Oxygen (O).\n\nWhich ONE of the following options is CORRECT about Type II kerogen?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "High H/C, low O/C.", pos: 2.0, neg: 0.67 },
+            { id: 42, section: 'T2', text: "The eigenvalues of the matrix\n\n[ 3 -1  1 ]\n[-1  5 -1 ]\n[ 1 -1  3 ]\n\nare λ_1, λ_2, and λ_3.\n\nThe value of λ_1*λ_2*λ_3 / (λ_1 + λ_2 + λ_3) is", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Product of eigenvalues is determinant (36). Sum is trace (11). Not matching. Determinent = 3*(15-1) + 1*(-3+1) + 1*(1-5) = 42 - 2 - 4 = 36. Trace = 11. Answer = 36.", pos: 2.0, neg: 0.67 },
+            { id: 43, section: 'T2', text: "A stationary tank is cylindrical in shape with two hemispherical ends and is horizontal, as shown in the figure. R is the radius of the cylinder as well as of the hemispherical ends. The tank is half filled with an oil of density ρ and the rest of the space in the tank is occupied by air. The air pressure, inside the tank as well as outside it, is atmospheric. The acceleration due to gravity (g) acts vertically downward.\n\nThe net horizontal force applied by the oil on the right hemispherical end (shown by the bold outline in the figure) is", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Use hydrostatic force formula.", pos: 2.0, neg: 0.67 },
+            { id: 44, section: 'T2', text: "If a function f(x) is continuous in the closed interval [a, b] and the first derivative f'(x) exists in the open interval (a, b), then according to the Lagrange's mean value theorem\n\n(f(b) - f(a)) / (b - a) = f'(c)\n\nIf a = 0, b = 1.5, and f(x) = x(x - 1)(x - 2), then the value(s) of c in [a, b] is/are", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Apply LMVT to find c.", pos: 2.0, neg: 0.67 },
+            { id: 45, section: 'T2', text: "Which of the following logging tool(s) underestimate(s) porosity in a gas-bearing formation?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Neutron porosity underestimates in gas due to lower hydrogen index.", pos: 2.0, neg: 0.00 },
+            { id: 46, section: 'T2', text: "The effect of pressure on various properties of black oil is shown in the figure. The bubble point pressure is P_b.\n\nWhich of the following option(s) is/are CORRECT?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Analyze graphs vs fluid property behaviors.", pos: 2.0, neg: 0.00 },
+            { id: 47, section: 'T2', text: "Which of the following definition(s) related to fire and explosion is/are CORRECT?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Verify definitions of flash point, LEL, UEL.", pos: 2.0, neg: 0.00 },
+            { id: 48, section: 'T2', text: "Which of the following option(s) is/are CORRECT for well testing analysis of a reservoir?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Review Horner plot, derivative plot criteria.", pos: 2.0, neg: 0.00 },
+            { id: 49, section: 'T2', text: "In a capillary rise experiment with a capillary tube of length L_1, water rises to a height h such that h < L_1.\nIf the capillary tube is cut to a length L_2 such that L_2 < h, and the experiment is repeated, which of the following statements is/are CORRECT?", options: ["Option A", "Option B", "Option C", "Option D"], correct: 0, solution: "Water won't overflow; contact angle adjusts.", pos: 2.0, neg: 0.00 },
+            { id: 50, section: 'T2', text: "The formation resistivity factor (F) is related to the formation porosity (φ) in a water-bearing carbonate formation by the following correlation\n\nF = 0.9 / φ^2\n\nwhere φ is in fraction. The resistivity of the invaded zone of the formation obtained by the Microspherically Focused Log (MSFL) is 4.5 Ω m, and the resistivity of the mud-filtrate is 0.05 Ω m.\n\nThe formation porosity is _______ % (rounded off to one decimal place).", type: 'nat', correctAns: "10", solution: "F = R_xo / R_mf. 4.5 / 0.05 = 90. 90 = 0.9 / φ^2 => φ^2 = 0.01 => φ = 0.1. So 10%.", pos: 2.0, neg: 0.00 },
+            { id: 51, section: 'T2', text: "The drainage oil-water capillary pressure data for a core retrieved from a homogeneous isotropic reservoir is listed in the table. The reservoir top is at 4000 ft from the surface and the water-oil contact (WOC) depth is at 4100 ft.\n\nAssume the densities of water and oil at reservoir conditions are 1.04 g/cc and 0.84 g/cc, respectively. The acceleration due to gravity is 980 cm/s^2. The interfacial tension between oil and water is 35 dynes/cm and the contact angle is 0°.\n\nThe depth of free-water level (FWL) is at _______ ft (rounded off to one decimal place).", type: 'nat', correctAns: "4163.5", solution: "P_c = (ρ_w - ρ_o) * g * h. At WOC (S_w=1), P_c is entry pressure (extrapolate table). FWL is where P_c = 0.", pos: 2.0, neg: 0.00 },
+            { id: 52, section: 'T2', text: "The porosity of a formation with matrix density of 2.65 g/cc and fluid density of 1.0 g/cc is 0.15. The formation has shear modulus of 30 GPa and bulk modulus of 36 GPa.\n\nThe compressional wave velocity in the formation is _______ x 10^3 m/s (rounded off to two decimal places).", type: 'nat', correctAns: "5.65", solution: "ρ_b = φρ_f + (1-φ)ρ_m = 0.15(1) + 0.85(2.65) = 2.4025 g/cc = 2402.5 kg/m^3. M = K + (4/3)G = 36 + 40 = 76 GPa. v_p = sqrt(M/ρ_b).", pos: 2.0, neg: 0.00 },
+            { id: 53, section: 'T2', text: "The hydrostatic pressure gradient in a vertical well drilled in a relaxed depositional basin is 0.452 psi/ft. Assume that the gradient of effective horizontal stress with depth is constant in the drilling zone and has a value of 9.96 x 10^-2 psi/ft. The casing shoe is at 4000 ft depth.\n\nWhile drilling the bore hole below the casing shoe with 10 ppg mud, the maximum allowed standpipe pressure is _______ psi (rounded off to one decimal place).\n\n(Note: 1 ppg mud is equivalent to 0.052 psi/ft.)", type: 'nat', correctAns: "0", solution: "Calculation steps for leak-off pressure vs ECD.", pos: 2.0, neg: 0.00 },
+            { id: 54, section: 'T2', text: "A vertical well is drilled up to a depth of 4000 ft. Further drilling starts with 10 ppg of fresh mud and 50000 lbf weight on bit (WOB). An equivalent circulation density (ECD) of 10.75 ppg was recorded. The total circulation pressure loss is estimated to be 110 psi. The steel density is 65.5 ppg.\n\nThe decrease in hook load is _______ lbf (rounded off to one decimal place).\n\n(Note: 1 ppg mud is equivalent to 0.052 psi/ft.)", type: 'nat', correctAns: "0", solution: "Calculate buoyancy and WOB changes.", pos: 2.0, neg: 0.00 },
+            { id: 55, section: 'T2', text: "A horizontal well is planned with two radial sections to land the target at an angle of 90°. The total vertical depth (TVD) between the surface and the target is 8000 ft. The buildup rate is 6° per 100 ft in the first section and 9° per 100 ft in the second section. The total angle built by the second section is 30°.\n\nThe distance of the first kickoff point from the surface is _______ ft (rounded off to one decimal place).", type: 'nat', correctAns: "0", solution: "Well trajectory calculation.", pos: 2.0, neg: 0.00 },
+            { id: 56, section: 'T2', text: "The laboratory analysis data obtained from the core is as follows:\n\nWeight of clean dry core in air = 30 g\nWeight of core completely saturated with oil = 32 g\nWeight of saturated core completely immersed in oil = 24 g\n\nIf the density of oil used for saturation of core during the experiment is 0.88 g/cc, then the effective porosity of the core is _______ % (rounded off to two decimal places).", type: 'nat', correctAns: "25", solution: "Pore volume = (32 - 30) / 0.88 = 2.27 cc. Bulk volume = (32 - 24) / 0.88 = 9.09 cc. Porosity = 2.27 / 9.09 = 25%.", pos: 2.0, neg: 0.00 },
+            { id: 57, section: 'T2', text: "The Buckley Leverett frontal advance theory is employed to evaluate the performance of the water flooding operation in a horizontal reservoir.\n\nThe following data are given:\n\nCross-sectional flow area = 40000 ft^2\nPayzone thickness = 20 ft\nPorosity = 20%\nWater injection rate = 1000 rb/day\nDistance between injection and production well = 1000 ft\nCumulative pore volume of water injected (PVWI) at breakthrough = 0.5\n\nThe time of breakthrough is _______ days (rounded off to one decimal place).\n\n(Use: 1 acre = 43560 ft^2 and 1 bbl = 5.615 ft^3)", type: 'nat', correctAns: "712.4", solution: "Pore volume = 40000 * 1000 * 0.2 ft^3 = 8,000,000 ft^3. Injection volume = 0.5 * PV = 4,000,000 ft^3. Inj rate = 1000 * 5.615 = 5615 ft^3/day. Time = 4,000,000 / 5615 = 712.4 days.", pos: 2.0, neg: 0.00 },
+            { id: 58, section: 'T2', text: "A hydraulically fractured vertical well has fracture permeability of 4000 mD, reservoir permeability of 80 mD, fracture width of 0.12 in, and fracture half-length of 1000 ft.\n\nDimensionless fracture conductivity is _______ x 10^-4 (rounded off to one decimal place).", type: 'nat', correctAns: "5.0", solution: "FCD = (k_f * w) / (k * x_f). w = 0.12 in = 0.01 ft. FCD = (4000 * 0.01) / (80 * 1000) = 40 / 80000 = 0.0005 = 5.0 x 10^-4.", pos: 2.0, neg: 0.00 },
+            { id: 59, section: 'T2', text: "An electrical submersible pump is to be installed to lift oil of 30° API in a 10000 ft deep well. The oil formation volume factor (B_o) is 1.25 rb/stb. The desired flow rate is 8000 stb/day. Minimum suction pressure of the chosen pump is 200 psi. Inflow performance relationship shows a flowing bottomhole pressure of 2820 psi at the desired flow rate.\n\nAssuming casing pressure and weight of the gas in the annulus to be negligible, the minimum pump setting depth is _______ ft (rounded off to one decimal place).", type: 'nat', correctAns: "0", solution: "Calculate fluid density from API and use it to find the head available vs required.", pos: 2.0, neg: 0.00 },
+            { id: 60, section: 'T2', text: "Log-log plot of pressure drop (Δp) versus time (t) obtained using well test data is matched with one of the Gringarten type curves. Thereafter, a point on the type curve is chosen with P_D = 10 and t_D/C_D = 100, where P_D, t_D, and C_D are dimensionless pressure, dimensionless time, and dimensionless wellbore storage, respectively. The corresponding match point on the log-log plot is Δp = 250 psi and t = 10 hrs. Oil flow rate is 500 rb/day. Viscosity of oil is 1.5 cP. Thickness of the reservoir is 10 ft and formation volume factor of oil is 1.2 rb/stb.\n\nThe permeability of the reservoir is _______ mD (rounded off to one decimal place).", type: 'nat', correctAns: "0", solution: "k = (141.2 * q * B * μ * P_D) / (h * Δp)", pos: 2.0, neg: 0.00 },
+            { id: 61, section: 'T2', text: "Correlation equations for gas compressibility factor (z) and viscosity (μ) as functions of pressure (p) are as given below.\n\n1/z = C_1 p^0.25; μ = C_2 p^{1.25}\n\nwhere, C_1 and C_2 are constants, consistent with the field units (pressure p in psi, and viscosity μ in cP), and have values 1.96 and 7 x 10^-4, respectively.\n\nReal gas pseudo pressure corresponding to a pressure of 2500 psi is _______ x 10^8 psi^2/cP (rounded off to two decimal places).", type: 'nat', correctAns: "0", solution: "Calculate integral of 2p/(μz) dp from 0 to p.", pos: 2.0, neg: 0.00 },
+            { id: 62, section: 'T2', text: "An isotropic and homogeneous oil reservoir has a porosity of 20%, thickness of 20 ft and total compressibility of 15 x 10^-6 psi^-1. Variation of flowing bottomhole pressure (p_wf) with time (t) under pseudo steady state of a drawdown test in the well (under radial flow condition) is given as\n\np_wf = 2850 - 5 t\n\nThe pressure is in psi and time is in hours. During the well test, the oil flow rate is 1800 rb/day.\n\nThe drainage area of the reservoir is _______ acres (rounded off to two decimal places).\n\n(Use: 1 acre = 43560 ft^2)", type: 'nat', correctAns: "32.22", solution: "dP/dt = 5 psi/hr = 120 psi/day. V_p = q / (c_t * dP/dt) = 1800 / (15e-6 * 120) = 1,000,000 rb = 5,615,000 ft^3. Area = V_p / (φh) = 5,615,000 / (0.2 * 20) = 1,403,750 ft^2 = 32.22 acres.", pos: 2.0, neg: 0.00 },
+            { id: 63, section: 'T2', text: "A production tubing string of length 1500 m is tightly held by packers to prevent any expansion in either direction. Production of hot gases from the reservoir increases the temperature of the tubing by 20° C. The Young's modulus of elasticity of the tubing material is 2 x 10^11 N/m^2, and the linear coefficient of thermal expansion is 5 x 10^-6 per °C.\n\nAssuming no radial expansion, and neglecting the weight of the gas in the tubing and its viscosity, the increase in the stress of the tubing due to temperature rise is _______ N/m^2 (rounded off to two decimal places).", type: 'nat', correctAns: "20000000", solution: "Stress = E * α * ΔT = 2e11 * 5e-6 * 20 = 2e7 N/m^2.", pos: 2.0, neg: 0.00 },
+            { id: 64, section: 'T2', text: "A homogeneous rock layer Q of density 2600 kg/m^3 is lying below homogeneous rock layer P of density 2400 kg/m^3. A compressional wave travels from P to Q. On reaching the interface of P and Q, this wave is incident normally and gets reflected and refracted. The velocity of the compressional wave is 2.7 km/s in the rock layer P and 3.5 km/s in layer Q.\n\nThe ratio of reflection coefficient to the transmission coefficient at the interface is _______ (rounded off to two decimal places).", type: 'nat', correctAns: "0.20", solution: "R = (Z2 - Z1)/(Z2 + Z1), T = 2Z1/(Z2 + Z1). Ratio R/T = (Z2 - Z1) / (2Z1). Z1 = 2400 * 2.7 = 6480. Z2 = 2600 * 3.5 = 9100. Ratio = (9100 - 6480) / (2 * 6480) = 2620 / 12960 = 0.20.", pos: 2.0, neg: 0.00 },
+            { id: 65, section: 'T2', text: "A Newtonian fluid is transported through a smooth horizontal pipe of diameter 1 m at a flow rate of 3.14 m^3/s. The length of the pipe is 1 km. The viscosity of the oil is 0.02 Pa.s and its density is 800 kg/m^3. Consider the Darcy friction factor (f) for turbulent flow in a smooth pipe is given as\n\nf = 0.316 / Re^{0.25}\n\nwhere Re is the Reynolds number.\n\nAssuming fully-developed flow in the pipe, the pressure drop due to the frictional effect is _______ kPa (rounded off to two decimal places).", type: 'nat', correctAns: "101.12", solution: "v = Q / A = 3.14 / (π/4 * 1^2) = 4 m/s. Re = ρvD/μ = 800 * 4 * 1 / 0.02 = 160000. f = 0.316 / (160000)^0.25 = 0.0158. ΔP = f * (L/D) * ρv^2 / 2 = 0.0158 * (1000/1) * 800 * 16 / 2 = 101120 Pa = 101.12 kPa.", pos: 2.0, neg: 0.00 }
+        ];
+
+        const sectionMeta = {
+            'GA': { name: 'General Aptitude', start: 1, end: 10 },
+            'T1': { name: 'Tech 1M', start: 11, end: 35 },
+            'T2': { name: 'Tech 2M', start: 36, end: 65 }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const testYear = urlParams.get('test') || '2025';
+
+        let questionsData = [];
+        let customData = null;
+        if (testYear === 'custom') {
+            const stored = localStorage.getItem('customTestQuestionsPractice');
+            if (stored) customData = JSON.parse(stored);
+        }
+
+        for (let i = 1; i <= 65; i++) {
+            if (testYear === 'custom' && customData && customData[i - 1]) {
+                questionsData.push(customData[i - 1]);
+                continue;
+            }
+
+            const match = transcribedQuestions.find(q => q.id === i);
+            if (testYear === '2025' && match) {
+                questionsData.push(match);
+            } else {
+                let sec = i <= 10 ? 'GA' : (i <= 35 ? 'T1' : 'T2');
+                let pos = i <= 35 ? 1.0 : 2.0;
+                let neg = i <= 35 ? 0.33 : 0.67;
+                questionsData.push({
+                    id: i,
+                    section: sec,
+                    text: `Refer to the Question Paper PDF for Question ${i}. Click "Question Paper" on the right sidebar to view the PDF.`,
+                    options: ["A", "B", "C", "D"],
+                    correct: 0,
+                    solution: "Refer to the official answer key for the detailed solution.",
+                    pos: pos,
+                    neg: neg
+                });
+            }
+        }
+
+        const isReviewMode = urlParams.get('mode') === 'review';
+        let submissionData = null;
+        if (isReviewMode) {
+            submissionData = JSON.parse(localStorage.getItem('gateTestSubmission'));
+        }
+
+        let currentSection = 'GA';
+        let currentQuestionIndex = 0; // index within the filtered list for current section
+
+        function getFilteredQuestions(secId) {
+            const meta = sectionMeta[secId];
+            return questionsData.filter(q => q.id >= meta.start && q.id <= meta.end);
+        }
+
+        // ═══ Load Extracted Question Image from IndexedDB ═══
+        const _qImageCache = {};
+        function loadQImage(qNum) {
+            return new Promise((resolve) => {
+                if (_qImageCache[qNum]) return resolve(_qImageCache[qNum]);
+                const req = indexedDB.open('GateCrusherDB', 3);
+                req.onsuccess = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('pageImages')) return resolve(null);
+                    const tx = db.transaction('pageImages', 'readonly');
+                    const getReq = tx.objectStore('pageImages').get(`qImg_${qNum}`);
+                    getReq.onsuccess = () => {
+                        _qImageCache[qNum] = getReq.result || null;
+                        resolve(getReq.result || null);
+                    };
+                    getReq.onerror = () => resolve(null);
+                };
+                req.onerror = () => resolve(null);
+            });
+        }
+
+        const _oldPageImageCache = {};
+        function loadOldPageImage(pageNum) {
+            return new Promise((resolve) => {
+                if (_oldPageImageCache[pageNum]) return resolve(_oldPageImageCache[pageNum]);
+                const req = indexedDB.open('GateCrusherDB', 3);
+                req.onsuccess = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('pageImages')) return resolve(null);
+                    const tx = db.transaction('pageImages', 'readonly');
+                    const getReq = tx.objectStore('pageImages').get(`page_${pageNum}`);
+                    getReq.onsuccess = () => {
+                        _oldPageImageCache[pageNum] = getReq.result || null;
+                        resolve(getReq.result || null);
+                    };
+                    getReq.onerror = () => resolve(null);
+                };
+                req.onerror = () => resolve(null);
+            });
+        }
+
+        function renderSingleQuestion() {
+            const container = document.getElementById('questionsList');
+            container.innerHTML = '';
+
+            // Year banner
+            const banner = document.createElement('div');
+            banner.className = 'prac-year-banner';
+            banner.id = 'yearTitle';
+            banner.textContent = testYear;
+            container.appendChild(banner);
+
+            const filtered = getFilteredQuestions(currentSection);
+            if (filtered.length === 0) return;
+
+            const q = filtered[currentQuestionIndex];
+            const block = document.createElement('div');
+            block.className = 'question-block';
+            block.id = `q-block-${q.id}`;
+
+            let optionsHtml = '';
+            if (q.type === 'nat') {
+                optionsHtml = `<input type="text" class="nat-prac-input" placeholder="Numerical Answer Type..." disabled value="${q.correctAns || 'No specific correct format yet'}">`;
+            } else {
+                const labels = ['A', 'B', 'C', 'D'];
+                optionsHtml = `
+                    <div class="options-list">
+                        ${q.options.map((opt, i) => {
+                    let displayOpt = opt;
+                    if (opt === labels[i] || opt === `Option ${labels[i]}`) {
+                        displayOpt = '';
+                    }
+                    const onClickStr = isReviewMode ? '' : `onclick="checkAnswer(${q.id}, ${i})"`;
+                    let contentHtml = `<span style="min-width: 25px;"><strong>${labels[i]}.</strong>${displayOpt ? '&nbsp;&nbsp;' + displayOpt : ''}</span>`;
+                    if (q.text === '__Q_IMAGE__' && q.qNum) {
+                        contentHtml += `<div id="prac-opt-${q.id}-${labels[i]}" style="margin-left: 10px; color:#94a3b8; font-size:12px;">Loading option...</div>`;
+                    }
+
+                    return `
+                            <div class="option-item" ${onClickStr}>
+                                <div class="option-radio"></div>
+                                ${contentHtml}
+                            </div>
+                            `;
+                }).join('')}
+                    </div>
+                `;
+            }
+
+            let reviewInfo = '';
+            let userValStr = 'Not Answered';
+            let userValClass = 'rm-unattempted';
+
+            if (isReviewMode && submissionData && submissionData.responses[q.id]) {
+                const r = submissionData.responses[q.id];
+                let correctLabel = '';
+
+                if (q.type === 'nat') {
+                    correctLabel = q.correctAns;
+                    if (r.natText) {
+                        userValStr = r.natText;
+                        userValClass = parseFloat(r.natText) === parseFloat(q.correctAns) ? 'rm-correct' : 'rm-incorrect';
+                    }
+                } else {
+                    correctLabel = String.fromCharCode(65 + q.correct);
+                    if (r.option !== null) {
+                        userValStr = String.fromCharCode(65 + r.option);
+                        userValClass = Math.floor(r.option) === Math.floor(q.correct) ? 'rm-correct' : 'rm-incorrect';
+                    }
+                }
+
+                reviewInfo = `
+                    <div class="review-mode-info">
+                        <div><span class="rm-label">Your response:</span> <span class="${userValClass}">${userValStr}</span></div>
+                        <div><span class="rm-label">Correct response:</span> <span>${correctLabel}</span></div>
+                    </div>
+                `;
+            }
+
+            block.innerHTML = `
+                <div class="watermark">Set2Score</div>
+                <div class="question-header">
+                    <div class="q-identity">Question: ${q.id}</div>
+                    <div class="q-meta-right">
+                        <span class="bookmark-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></span>
+                        <div class="marks-tag">Marks : <span class="marks-pos">+${q.pos.toFixed(2)}</span>&nbsp;&nbsp;<span class="marks-neg">-${q.neg.toFixed(2)}</span></div>
+                    </div>
+                </div>
+                <div class="question-text" id="qtext-${q.id}">${q.text === '__Q_IMAGE__' || q.text === '__PDF_IMAGE__' ? '<div style="color:#94a3b8;font-size:13px;">Loading question image...</div>' : q.text.replace(/\n/g, '<br>')}</div>
+                ${optionsHtml}
+                ${reviewInfo}
+                <div class="action-row" style="margin-top:15px">
+                    <button class="btn-prac btn-solution" onclick="toggleSolution(${q.id})">Show Solution</button>
+                    <button class="btn-prac btn-discussion">Report</button>
+                </div>
+                <div class="solution-box" id="sol-${q.id}">
+                    <span class="sol-title">Correct Answer: ${q.type === 'nat' ? q.correctAns : String.fromCharCode(65 + q.correct)}</span>
+                    <p>${q.solution}</p>
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn-nav" onclick="navigateQuestion(-1)" ${currentQuestionIndex === 0 ? 'disabled' : ''}>← Previous</button>
+                    <span class="nav-counter">${currentQuestionIndex + 1} / ${filtered.length}</span>
+                    <button class="btn-nav primary" onclick="navigateQuestion(1)" ${currentQuestionIndex === filtered.length - 1 ? 'disabled' : ''}>Next →</button>
+                </div>
+            `;
+            container.appendChild(block);
+
+            // Review mode highlights
+            if (isReviewMode && q.type !== 'nat' && submissionData && submissionData.responses[q.id]) {
+                const r = submissionData.responses[q.id];
+                const optionItems = block.querySelectorAll('.option-item');
+                if (optionItems[q.correct]) optionItems[q.correct].classList.add('correct');
+                if (r.option !== null && r.option !== q.correct && optionItems[r.option]) {
+                    optionItems[r.option].classList.add('wrong');
+                }
+            }
+
+            // Load Extracted Image if needed
+            if ((q.text === '__Q_IMAGE__' || q.text === '__PDF_IMAGE__') && (q.qNum || q.pageNum)) {
+                const el = document.getElementById(`qtext-${q.id}`);
+                if (el) {
+                    if (q.text === '__Q_IMAGE__') {
+                        loadQImage(q.qNum).then(dataUrl => {
+                            if (dataUrl) {
+                                el.innerHTML = `<img src="${dataUrl}" class="pdf-question-image" alt="Question ${q.id}" />`;
+                            } else {
+                                el.innerHTML = '<div style="color:#ef4444;">Could not extract this question. Refer to the original paper.</div>';
+                            }
+                        });
+
+                        // Load Option Images too
+                        if (q.qNum) {
+                            ['A', 'B', 'C', 'D'].forEach(lbl => {
+                                const optEl = document.getElementById(`prac-opt-${q.id}-${lbl}`);
+                                if (optEl) {
+                                    loadQImage(`${q.qNum}_${lbl}`).then(optDataUrl => {
+                                        if (optDataUrl) {
+                                            optEl.innerHTML = `<img src="${optDataUrl}" style="max-height: 120px; display: block; border-radius: 4px;" alt="Option ${lbl}" />`;
+                                        } else {
+                                            optEl.innerHTML = '';
+                                        }
+                                    });
+                                }
+                            });
+                        }
+                    } else if (q.text === '__PDF_IMAGE__') {
+                        loadOldPageImage(q.pageNum).then(dataUrl => {
+                            if (dataUrl) {
+                                el.innerHTML = `<img src="${dataUrl}" class="pdf-question-image" alt="Question ${q.id}" />`;
+                            } else {
+                                el.innerHTML = '<div style="color:#ef4444;">Could not load old PDF page. Refer to the original paper.</div>';
+                            }
+                        });
+                    }
+                }
+            }
+
+            // Highlight active question in grid
+            updateGridHighlight();
+        }
+
+        function navigateQuestion(delta) {
+            const filtered = getFilteredQuestions(currentSection);
+            const newIdx = currentQuestionIndex + delta;
+            if (newIdx >= 0 && newIdx < filtered.length) {
+                currentQuestionIndex = newIdx;
+                renderSingleQuestion();
+            }
+        }
+
+        function goToQuestion(qId) {
+            const q = questionsData.find(x => x.id === qId);
+            if (!q) return;
+            // Switch section if needed
+            if (q.section !== currentSection) {
+                currentSection = q.section;
+                // Update sidebar section highlight
+                document.querySelectorAll('.section-item').forEach(s => s.classList.remove('active'));
+                document.querySelectorAll('.q-grid-container').forEach(g => g.style.display = 'none');
+                const secItem = document.querySelector(`.section-item[data-sec="${q.section}"]`);
+                if (secItem) secItem.classList.add('active');
+                document.getElementById(`grid-${q.section}`).style.display = 'grid';
+            }
+            const filtered = getFilteredQuestions(currentSection);
+            const idx = filtered.findIndex(x => x.id === qId);
+            if (idx !== -1) {
+                currentQuestionIndex = idx;
+                renderSingleQuestion();
+            }
+        }
+
+        function updateGridHighlight() {
+            document.querySelectorAll('.grid-num').forEach(g => {
+                g.classList.remove('grid-active');
+                g.style.background = '#e2e8f0';
+                g.style.color = '';
+            });
+            const filtered = getFilteredQuestions(currentSection);
+            if (filtered[currentQuestionIndex]) {
+                const activeId = filtered[currentQuestionIndex].id;
+                const activeGrid = document.querySelector(`.grid-num[data-qid="${activeId}"]`);
+                if (activeGrid) {
+                    activeGrid.style.background = 'var(--prac-accent)';
+                    activeGrid.style.color = 'white';
+                }
+            }
+        }
+
+        // ═══ Load PDF page image from IndexedDB ═══
+        const _pageImageCache = {};
+        function loadPageImage(pageNum) {
+            return new Promise((resolve) => {
+                if (_pageImageCache[pageNum]) return resolve(_pageImageCache[pageNum]);
+                const req = indexedDB.open('GateCrusherDB', 3);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('pageImages')) db.createObjectStore('pageImages');
+                    if (!db.objectStoreNames.contains('pdfs')) db.createObjectStore('pdfs');
+                };
+                req.onsuccess = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('pageImages')) return resolve(null);
+                    const tx = db.transaction('pageImages', 'readonly');
+                    const getReq = tx.objectStore('pageImages').get(`page_${pageNum}`);
+                    getReq.onsuccess = () => { _pageImageCache[pageNum] = getReq.result || null; resolve(getReq.result || null); };
+                    getReq.onerror = () => resolve(null);
+                };
+                req.onerror = () => resolve(null);
+            });
+        }
+
+        // PDF image loading is now handled inside renderSingleQuestion()
+
+        function checkAnswer(qId, selectedIdx) {
+            const q = questionsData.find(x => x.id === qId);
+            const block = document.getElementById(`q-block-${qId}`);
+            const options = block.querySelectorAll('.option-item');
+
+            // Clear previous feedback
+            options.forEach(opt => opt.classList.remove('correct', 'wrong', 'selected'));
+
+            options[selectedIdx].classList.add('selected');
+
+            if (selectedIdx === q.correct) {
+                options[selectedIdx].classList.add('correct');
+            } else {
+                options[selectedIdx].classList.add('wrong');
+                // Optionally show correct answer too
+                options[q.correct].classList.add('correct');
+            }
+        }
+
+        function toggleSolution(qId) {
+            const solBox = document.getElementById(`sol-${qId}`);
+            const btn = solBox.previousElementSibling.querySelector('.btn-solution');
+            if (solBox.style.display === 'block') {
+                solBox.style.display = 'none';
+                btn.textContent = 'Show Solution';
+            } else {
+                solBox.style.display = 'block';
+                btn.textContent = 'Hide Solution';
+            }
+        }
+
+        function renderGrids() {
+            Object.keys(sectionMeta).forEach(secKey => {
+                const meta = sectionMeta[secKey];
+                const grid = document.getElementById(`grid-${secKey}`);
+                for (let i = meta.start; i <= meta.end; i++) {
+                    const div = document.createElement('div');
+                    div.className = 'grid-num';
+                    div.textContent = i;
+                    div.setAttribute('data-qid', i);
+                    div.onclick = () => goToQuestion(i);
+                    grid.appendChild(div);
+                }
+            });
+        }
+
+        // Section toggle logic
+        document.querySelectorAll('.section-item').forEach(item => {
+            item.onclick = () => {
+                const sec = item.dataset.sec;
+                // Close others
+                document.querySelectorAll('.q-grid-container').forEach(g => g.style.display = 'none');
+                document.querySelectorAll('.section-item').forEach(s => s.classList.remove('active'));
+
+                // Open selected
+                document.getElementById(`grid-${sec}`).style.display = 'grid';
+                item.classList.add('active');
+
+                // Switch to first question of this section
+                currentSection = sec;
+                currentQuestionIndex = 0;
+                renderSingleQuestion();
+            };
+        });
+
+        document.getElementById('yearTitle').textContent = testYear;
+
+        // Remove old loadPdfImages - it's now handled inside renderSingleQuestion
+
+        // --- Modals Logic ---
+        function openQuestionPaper() {
+            const modal = document.getElementById('qpModal');
+            const list = document.getElementById('qpList');
+            const pdfViewer = document.getElementById('pdfViewer');
+
+            if (testYear === 'custom') {
+                const request = indexedDB.open('GateCrusherDB', 3);
+                request.onsuccess = (e) => {
+                    const db = e.target.result;
+                    if (db.objectStoreNames.contains('pdfs')) {
+                        const tx = db.transaction('pdfs', 'readonly');
+                        const getReq = tx.objectStore('pdfs').get('customPdf');
+                        getReq.onsuccess = (e) => {
+                            const file = e.target.result;
+                            if (file) {
+                                const url = URL.createObjectURL(file);
+                                pdfViewer.src = url;
+                            }
+                        };
+                    }
+                };
+            } else {
+                pdfViewer.src = `assets/pdfs/PE_${testYear}.pdf`;
+            }
+
+            list.innerHTML = '';
+            questionsData.forEach(q => {
+                const item = document.createElement('div');
+                item.className = 'qp-item';
+                item.innerHTML = `
+                    <div class="qp-header">
+                        <span>Question: ${q.id}</span>
+                        <span class="qp-marks">Marks: +${q.pos.toFixed(2)}</span>
+                    </div>
+                    <div class="qp-text">${q.text}</div>
+                `;
+                list.appendChild(item);
+            });
+            toggleQPView(testYear === 'custom' ? 'pdf' : 'list');
+            modal.style.display = 'flex';
+        }
+
+        function toggleQPView(mode) {
+            const list = document.getElementById('qpList');
+            const pdf = document.getElementById('pdfViewer');
+            const btnList = document.getElementById('btnListView');
+            const btnPdf = document.getElementById('btnPdfView');
+
+            if (mode === 'list') {
+                list.style.display = 'block';
+                pdf.style.display = 'none';
+                btnList.classList.add('active');
+                btnPdf.classList.remove('active');
+            } else {
+                list.style.display = 'none';
+                pdf.style.display = 'block';
+                btnList.classList.remove('active');
+                btnPdf.classList.add('active');
+            }
+        }
+
+        function openCalculator() { document.getElementById('calcModal').style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        // --- Calc Logic ---
+        let calcVal = "0";
+        function calcIn(n) { if (calcVal === "0") calcVal = n; else calcVal += n; updateCalc(); }
+        function calcClear() { calcVal = "0"; updateCalc(); }
+        function calcAction(a) { if (a === 'back') calcVal = calcVal.length > 1 ? calcVal.slice(0, -1) : "0"; updateCalc(); }
+        function calcSolve() { try { calcVal = eval(calcVal).toString(); } catch { calcVal = "Error"; } updateCalc(); }
+        function updateCalc() { document.getElementById('calcResult').textContent = calcVal; }
+
+        renderGrids();
+        renderSingleQuestion();
+    </script>
+</body>
+
+</html>
